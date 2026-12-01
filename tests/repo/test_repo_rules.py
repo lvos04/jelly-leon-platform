@@ -248,6 +248,10 @@ def test_release_publishes_only_on_tags_and_never_overwrites() -> None:
     assert run.index("imagetools inspect") < run.index("docker push") and "bestaat al" in run
 
 
+ZWAAR = ("github.event_name != 'push' || github.ref == 'refs/heads/main'"
+         " || startsWith(github.ref, 'refs/heads/hotfix-') || startsWith(github.ref, 'refs/tags/')")
+
+
 def test_forgejo_controleert_de_privebronnen_bij_push_en_pull_request() -> None:
     ci = yaml.safe_load((ROOT / ".forgejo/workflows/ci.yml").read_text())
     kopie = json.loads((ROOT / "apps/api/src/appstore/KOPIE.json").read_text())
@@ -256,13 +260,31 @@ def test_forgejo_controleert_de_privebronnen_bij_push_en_pull_request() -> None:
     for naam in ("test", "rooktest"):
         job = ci["jobs"][naam]
         stap = next(st for st in job["steps"] if st.get("run") == f"bash .forgejo/ci/bronnen.sh {naam}")
-        assert "if" not in job and "if" not in stap and not stap.get("continue-on-error")
+        assert job.get("if") == (ZWAAR if naam == "rooktest" else None)
+        assert "if" not in stap and not stap.get("continue-on-error")
         assert stap["env"]["BRON_TOKEN"] == "${{ secrets.BRON_LEESTOKEN }}"
     controle = next(st for st in ci["jobs"]["test"]["steps"] if st.get("run") == "python -m pytest -q -rs tests/repo")
     for vlag in ("PEIL_BRON_VERPLICHT", "MANIFEST_VALIDATOR_VERPLICHT", "VALIDATOR_BRON_VERPLICHT"):
         assert controle["env"][vlag] == "1"
     bron = (ROOT / ".forgejo/ci/bronnen.sh").read_text()
     assert 'git -C "$RUNNER_TEMP/appstore" checkout --quiet "$ASF_COMMIT"' in bron
+
+
+def test_forgejo_zware_jobs_op_pr_main_hotfix_tag_en_dispatch() -> None:
+    """CI-belasting: op taakbranches (ccr-*, rol/*) alleen de snelle jobs; de zware jobs (image, rooktest, statuspagina)
+    blijven verplicht bij PR, push naar main/hotfix-*, tags en workflow_dispatch. Geen job hangt van een zware af."""
+    ci = yaml.safe_load((ROOT / ".forgejo/workflows/ci.yml").read_text())
+    jobs = ci["jobs"]
+    zwaar = {naam for naam, job in jobs.items() if "if" in job}
+    assert zwaar == {"image", "rooktest", "statuspagina"}
+    assert all(jobs[naam]["if"] == ZWAAR for naam in zwaar)
+    assert not any(set(job.get("needs", [])) & zwaar for job in jobs.values())
+    on = ci.get("on", ci.get(True))
+    assert "workflow_dispatch" in on and on["push"]["paths-ignore"] == on["pull_request"]["paths-ignore"]
+    assert on["push"]["paths-ignore"] == [".lokaal/**"]  # test_no_model_identifiers_in_own_files scant alle bestanden
+    annuleer = ci["concurrency"]["cancel-in-progress"]
+    assert "refs/heads/main" in annuleer and "github.event_name != 'workflow_dispatch'" in annuleer  # afvinkroute
+    assert "github.event_name" in ci["concurrency"]["group"]
 
 
 def test_forgejo_publiceert_alleen_bij_een_tagpush() -> None:

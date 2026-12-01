@@ -54,3 +54,14 @@ Via `.lokaal/stackslot nice -n 10 <cmd>`. `integrale-kern.yml` draait alleen han
 - De keten plan, Hub, executor is alleen met stand-ins getest; de echte Hub mist nog routes.
 - Niets op een echte NAS gevalideerd; alleen de TrueNAS-simulator.
 - Simulator-gedrag is niet gelijk aan echt TrueNAS-gedrag; markeer wat alleen simulatie is.
+
+## CI-belasting
+
+- `.forgejo/workflows/ci.yml`: bij een push naar een taakbranch (`ccr-*`, `rol/*`) draaien alleen `test` en
+  `conformiteit-hub`. De zware jobs `statuspagina`, `image` en `rooktest` draaien bij een PR, een push naar `main` of
+  `hotfix-*`, tags en `workflow_dispatch`. Ze blijven verplicht groen voor merge en release.
+- Afvinkroute: definitief afvinken op ccr vereist de volledige set: `.lokaal/forgejo/ci.sh start jelly-leon-platform
+  ccr-c133d7a0-kuz1cv ci.yml` en daarna `VOLLEDIG=1 .lokaal/forgejo/ci.sh wacht jelly-leon-platform <getoonde tip-sha>`
+  (een push annuleert die run niet), of de groene PR. Nooit `release.yml` dispatchen.
+- `[skip ci]` alleen bij commits zonder code- of configwijziging (bijvoorbeeld alleen tekst in docs die geen test
+  leest). Bij twijfel geen `[skip ci]`.
