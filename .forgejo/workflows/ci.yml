@@ -2,7 +2,11 @@ name: ci
 
 on:
   push:
+    paths-ignore: &geen-ci
+      # Alleen .lokaal/**: tests/repo leest of scant (rglob) alle andere bestanden, ook elke .md.
+      - ".lokaal/**"
   pull_request:
+    paths-ignore: *geen-ci
   workflow_dispatch:
 
 permissions:
@@ -12,8 +16,8 @@ env:
   ASF_COMMIT: a994c2a51f45b81b2c48c6533b0ccf51ba857f5a
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' && !startsWith(github.ref, 'refs/tags/') && github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/heads/hotfix-') }}
 
 jobs:
   test:
@@ -132,6 +136,8 @@ jobs:
     # Chromium: axe-core (WCAG 2.2 AA-tags) = 0, geen overloop en geen inhoud buiten zijn element op 320–1440 px, ook
     # met DejaVu Sans, doelen ≥ 44 px, tekst ≥ 14 px, focusring, CSP zonder overtredingen; live met de negatieve
     # herkomstgevallen van contract 1.3 §3.7; schermafdrukken als artefact (geen pixel-baselines, ONTWERPTAAL §12).
+    # Zwaar: alleen bij PR, push naar main/hotfix-*, tags en workflow_dispatch; taakbranches alleen de snelle jobs.
+    if: github.event_name != 'push' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/hotfix-') || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -184,6 +190,7 @@ jobs:
         run: bash .forgejo/ci/postgres.sh stop
 
   image:
+    if: github.event_name != 'push' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/hotfix-') || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     needs: test
@@ -209,6 +216,7 @@ jobs:
         run: docker image rm "$LIFECYCLE_IMAGE" "$SIM_IMAGE" || true
 
   rooktest:
+    if: github.event_name != 'push' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/hotfix-') || startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     needs: test
