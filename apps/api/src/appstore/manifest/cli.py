@@ -1,6 +1,6 @@
 """``jl-manifest`` — manifest v1 valideren, vertalen en ondertekenen vanaf de commandoregel (ontwikkeling/CI).
 
-    jl-manifest validate <bestand> [--format text|json] [--strict]
+    jl-manifest validate <bestand> [<bestand> ...] [--format text|json] [--strict]
     jl-manifest checklist <bestand> [--format text|json]     (kind: checklist, contract 1.3 §9)
     jl-manifest translate <bestand> --params <params.json> --truenas-version X --ix-app-version Y [--app-name N]
     jl-manifest sign <bestand> --key <ed25519.pem>          (schrijft <bestand>.sig)
@@ -36,23 +36,55 @@ def _read(path: str) -> bytes:
 
 
 def _cmd_validate(args: argparse.Namespace) -> int:
-    report, _, _ = validate_text(_read(args.file))
-    ok = report.strict_valid if args.strict else report.valid
-    if args.format == "json":
-        out: dict[str, Any] = report.model_dump(mode="json")
-        out["file"] = args.file
-        out["strict"] = args.strict
-        out["result"] = "geldig" if ok else "ongeldig"
-        print(json.dumps(out, ensure_ascii=False, indent=2))
-    else:
-        print(f"{args.file}")
-        print(report.as_text())
-        if args.strict and report.valid and not report.strict_valid:
-            print(
-                "Ongeldig in --strict-modus: elke waarschuwing die niet met reden in accepted_findings staat, telt "
-                "als fout (contract 1.3 §9)."
-            )
-    return 0 if ok else 1
+    results = []
+    for path in args.files:
+        report, manifest, _ = validate_text(_read(path))
+        results.append((path, report, manifest, report.strict_valid if args.strict else report.valid))
+    # contract §9: hooguit één producent per model-app-soort, ook over meerdere bestanden heen
+    producers: dict[str, str] = {}
+    duplicates: dict[str, str] = {}
+    for path, _report, manifest, ok in results:
+        if ok and manifest is not None and manifest.model_app is not None:
+            kind = manifest.model_app.kind
+            if kind in producers:
+                duplicates[path] = (
+                    f"Er is al een model-app voor soort {kind!r} ({producers[kind]}); hooguit één producent per "
+                    "modelsoort. Haal die eerst weg of kies een andere soort."
+                )
+            else:
+                producers[kind] = path
+    all_ok = not duplicates
+    for path, report, _, ok in results:
+        all_ok = all_ok and ok
+        if args.format == "json":
+            out: dict[str, Any] = report.model_dump(mode="json")
+            out["file"] = path
+            out["strict"] = args.strict
+            if path in duplicates:
+                out["valid"] = out["strict_valid"] = False
+                out["errors"] += 1
+                out["findings"] = [
+                    *out.get("findings", []),
+                    {
+                        "code": "model_app_tweede_producent",
+                        "severity": "error",
+                        "path": "model_app.kind",
+                        "message": duplicates[path],
+                    },
+                ]
+            out["result"] = "geldig" if ok and path not in duplicates else "ongeldig"
+            print(json.dumps(out, ensure_ascii=False, indent=2))
+        else:
+            print(f"{path}")
+            print(report.as_text())
+            if path in duplicates:
+                print(f"FOUT model_app_tweede_producent (model_app.kind): {duplicates[path]}")
+            if args.strict and report.valid and not report.strict_valid:
+                print(
+                    "Ongeldig in --strict-modus: elke waarschuwing die niet met reden in accepted_findings staat, telt "
+                    "als fout (contract 1.3 §9)."
+                )
+    return 0 if all_ok else 1
 
 
 def _cmd_checklist(args: argparse.Namespace) -> int:
@@ -137,7 +169,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("validate", help="valideer een manifest")
-    p.add_argument("file")
+    p.add_argument("files", nargs="+", metavar="file")
     p.add_argument("--format", choices=("text", "json"), default="text")
     p.add_argument("--strict", action="store_true", help="waarschuwingen tellen als fout")
     p.set_defaults(func=_cmd_validate)

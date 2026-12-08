@@ -1365,6 +1365,7 @@ class _Rules:
         self.meta()
         self.contract_1_3()
         self.accounts()
+        self.model_app()
         for name, param in self.params.items():
             if name not in self.used_params and param.decision is None:
                 self.warn("parameter_unused", f"parameters[{name}]", f"Parameter {name!r} wordt nergens gebruikt.")
@@ -1440,6 +1441,64 @@ class _Rules:
                 "Geen monitorplan: geef healthcheck.monitor {pad, verwachte_status, timeout_s, interval_s}; de Hub maakt "
                 "er een monitorplan van dat de beheerder in Uptime Kuma overneemt.",
             )
+
+    # -- model-apps (contract §9, E-003): optioneel blok; afwezig = geen enkele extra regel
+    def model_app(self) -> None:
+        m, ma = self.m, self.m.model_app
+        if ma is None:
+            return
+        if ma.default_enabled:
+            self.err(
+                "model_app_default_enabled",
+                "model_app.default_enabled",
+                "Een model-app is standaard uit: default_enabled moet false zijn.",
+            )
+        if ma.allow_egress:
+            self.err(
+                "model_app_egress",
+                "model_app.allow_egress",
+                "Een model-app mag geen uitgaand verkeer nodig hebben: allow_egress moet false zijn.",
+            )
+        gpu_asked = m.privileges.gpu != "none" or (m.custom_app is not None and m.custom_app.gpu != "none")
+        if gpu_asked and not ma.gpu_required:
+            self.err(
+                "model_app_gpu_niet_verklaard",
+                "model_app.gpu_required",
+                "Een GPU-aanvraag (privileges.gpu of custom_app.gpu) vereist gpu_required: true in model_app.",
+            )
+        gpu = ma.gpu_required or gpu_asked
+        if gpu and "D08" not in m.decisions_required:
+            self.err(
+                "model_app_gpu_zonder_d08",
+                "model_app.gpu_required",
+                "Een model-app draait zonder GPU; een GPU mag alleen met het besluit D08 in decisions_required.",
+            )
+        if m.image is None:
+            self.err(
+                "model_app_image_ontbreekt",
+                "image",
+                "Een model-app is een Custom App met een image met vaste tag en digest.",
+            )
+        else:
+            why = mutable_tag_reason(m.image.tag)
+            if why:
+                self.err("model_app_tag_beweegt", "image.tag", f"Model-app: {why}")
+            if m.image.digest is None:
+                self.err(
+                    "model_app_digest_ontbreekt",
+                    "image.digest",
+                    "Een model-app vereist een image-digest (@sha256:...), ook bij een eigen image.",
+                )
+        for path, text in _model_app_texts(m):
+            for ip in _ip_literals(text):
+                if not _model_app_address_ok(ip):
+                    self.err(
+                        "model_app_adres",
+                        path,
+                        f"IP-literaal {ip} in env, parameterwaarde of catalogus-value is niet toegestaan (§1): alleen loopback, "
+                        "RFC 1918 of ULA (fc00::/7); nooit 100.64.0.0/10, 0.0.0.0 of een openbaar adres. Let op: de "
+                        "gepubliceerde host-poortbinding (host_ips) wordt hier niet getoetst (open contractpunt).",
+                    )
 
     # -- accounts (aanvulling C-12, ADR-0016 W1, ADR-0023 besluit 1)
     def accounts(self) -> None:
@@ -2105,6 +2164,47 @@ class _Rules:
                 "validation_status",
                 f"Het manifest claimt {self.m.validation_status!r}; de catalogus bepaalt de status zelf.",
             )
+
+
+def _model_app_texts(m: Manifest) -> Iterator[tuple[str, str]]:
+    for i, e in enumerate(m.custom_app.env if m.custom_app else []):
+        if e.value:
+            yield f"custom_app.env[{i}].value", e.value
+    for i, p in enumerate(m.parameters):
+        for field in ("default", "example"):
+            v = getattr(p, field)
+            if isinstance(v, str):
+                yield f"parameters[{i}].{field}", v
+    yield from _string_leaves(m.values, "values")
+
+
+def _string_leaves(value: Any, path: str) -> Iterator[tuple[str, str]]:
+    if isinstance(value, str):
+        yield path, value
+    elif isinstance(value, dict):
+        for k, v in value.items():
+            yield from _string_leaves(v, f"{path}.{k}")
+    elif isinstance(value, list):
+        for i, v in enumerate(value):
+            yield from _string_leaves(v, f"{path}[{i}]")
+
+
+_IPV6 = re.compile(r"[0-9A-Fa-f:.]*:[0-9A-Fa-f:.]*:[0-9A-Fa-f:.]*")
+
+
+def _ip_literals(text: str) -> Iterator[ipaddress.IPv4Address | ipaddress.IPv6Address]:
+    for token in [*_IPV4.findall(text), *_IPV6.findall(text)]:
+        try:
+            yield ipaddress.ip_address(token)
+        except ValueError:
+            continue
+
+
+_MODEL_APP_NETS = tuple(ipaddress.ip_network(n) for n in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7"))
+
+
+def _model_app_address_ok(ip: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
+    return ip.is_loopback or any(ip.version == n.version and ip in n for n in _MODEL_APP_NETS)
 
 
 def _ports_key(ports: list[PortBinding]) -> list[tuple[str, str, str, str]]:

@@ -40,7 +40,7 @@ test-repo:
 # (gecommitte inhoud via git archive, alleen lezen; APPSTORE=<checkout> om een andere bron te kiezen).
 # ASF_COMMIT: dezelfde vaste commit als env.ASF_COMMIT in .github/workflows/ci.yml (P-INSTALLATIE punt 1).
 APPSTORE ?= ../appstore-en-fork
-ASF_COMMIT ?= a994c2a51f45b81b2c48c6533b0ccf51ba857f5a
+ASF_COMMIT ?= ca9b697fcde423bef8247fb7af4859c99021f7c1
 VALIDATOR_SRC ?= $(TEST_TMPDIR)/jlp-appstore-validator
 validator-venv:
 	rm -rf -- "$(VALIDATOR_SRC)" && mkdir -p -- "$(VALIDATOR_SRC)"

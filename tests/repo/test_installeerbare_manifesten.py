@@ -59,6 +59,11 @@ DIGESTS = {
     "ghcr.io/gotify/server:3.1.1": "sha256:44fc5bbd1c0618878e33073d38c2c13126b48f245c3fe12236b1da48eb203b86",
     # Gecontroleerd op 2026-11-11 (zelfde werkwijze).
     "nodered/node-red:5.0.9-24": "sha256:2ccd38b4066648bd5e17430c50a2f8102c566a82fd4f2fc5c342e61664d6896f",
+    # S-P5-86, gecontroleerd op 2026-12-08 met `skopeo inspect --raw` (sha256 van de onbewerkte index).
+    "docker.io/rhasspy/wyoming-whisper:3.9.1":
+        "sha256:ac3fdbdb4d6d7c5899634a63cfe4bac78634d27c7a1b061b2bb5d8f1054853b5",
+    "docker.io/rhasspy/wyoming-piper:2.5.4": "sha256:333622ab9e4bcd00c80a37219b90a1a9d6aa3fd1ad34e0a6e3bddd36ee999efd",
+    "docker.io/ollama/ollama:0.40.19": "sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4",
 }
 # Parameterwaarden zoals de wizard/datasetkiezer ze tegen de TrueNAS-simulator zou meten (alleen voor de vertaaltest;
 # 'simpool' is de pool van de simulator, geen echte poolnaam).
@@ -474,3 +479,88 @@ def test_authentik_translation_is_blocked_until_the_executor_fills_secrets(tmp_p
     for naam in geheim:
         assert out["payload"]["values"]["authentik"][naam] == f"vault://app/authentik/{naam}"
     assert "sim-gegenereerd" not in json.dumps(out)
+
+
+# S-P5-86: optionele model-apps (contract §2 en §9 E-003; ADR-0019). `mt` volgt na S-P5-103 (nog geen image).
+MODEL_APPS = {"stt": "stt", "tts": "tts", "ollama": "llm"}
+MODEL_DIGESTS = {
+    "stt": "sha256:ac3fdbdb4d6d7c5899634a63cfe4bac78634d27c7a1b061b2bb5d8f1054853b5",
+    "tts": "sha256:333622ab9e4bcd00c80a37219b90a1a9d6aa3fd1ad34e0a6e3bddd36ee999efd",
+    "ollama": "sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4",
+}
+# stt en tts spreken Wyoming (TCP): alleen het ontbrekende HTTP-monitorplan is een bekend hiaat (overgang-1.3.yaml).
+BEKEND_HIAAT = {"healthcheck_monitor_missing"}
+
+
+def _valideer(validator: Path, *paden: Path) -> tuple[int, dict[str, Any]]:
+    res = subprocess.run([str(validator), "validate", "--strict", "--format", "json", *map(str, paden)],
+                         capture_output=True, text=True, check=False)
+    # Bij meerdere bestanden staan er meerdere JSON-documenten achter elkaar: voeg de bevindingen samen.
+    docs, i, dec = [], 0, json.JSONDecoder()
+    while i < len(res.stdout):
+        d, i = dec.raw_decode(res.stdout, i)
+        docs.append(d)
+        i += len(res.stdout[i:]) - len(res.stdout[i:].lstrip())
+    return res.returncode, {"findings": [f for d in docs for f in d["findings"]]}
+
+
+def _codes(uitslag: dict[str, Any], ernst: str) -> set[str]:
+    return {f["code"] for f in uitslag["findings"] if f["severity"] == ernst}
+
+
+def test_model_app_manifests_are_optional_off_without_gpu_or_egress() -> None:
+    for app_id, kind in MODEL_APPS.items():
+        m = _load(f"{app_id}.manifest.yaml")
+        assert m["model_app"] == {"kind": kind, "default_enabled": False, "allow_egress": False, "gpu_required": False}
+        assert m["image"]["digest"] == MODEL_DIGESTS[app_id] and m["image"]["tag"] != "latest"
+        assert m["privileges"]["gpu"] == "none" and m["custom_app"]["gpu"] == "none"
+        assert m["privileges"]["privileged"] is False and m["privileges"]["devices"] == []
+        assert m["custom_app"]["resources"]["cpus"] and m["custom_app"]["resources"]["memory_mib"]
+        assert any(c["id"] == "model-sha256" for c in m["post_install_checks"])
+    assert not (mf.MANIFEST_DIR / "mt.manifest.yaml").exists()  # wacht op S-P5-103
+
+
+def test_model_apps_pass_the_validator_alone_and_together() -> None:
+    validator = _validator()
+    paden = [mf.MANIFEST_DIR / f"{a}.manifest.yaml" for a in MODEL_APPS]
+    for pad in paden:
+        _, uitslag = _valideer(validator, pad)
+        assert _codes(uitslag, "error") == set(), uitslag["findings"]
+        assert _codes(uitslag, "warning") <= (BEKEND_HIAAT if pad.stem.split(".")[0] != "ollama" else set())
+    _, samen = _valideer(validator, *paden)
+    assert _codes(samen, "error") == set(), samen["findings"]
+
+
+def _kopie(tmp_path: Path, bron: str, naam: str, vervang: tuple[str, str] | None = None) -> Path:
+    tekst = (mf.MANIFEST_DIR / f"{bron}.manifest.yaml").read_text(encoding="utf-8")
+    if vervang:
+        assert tekst.count(vervang[0]) == 1, vervang[0]
+        tekst = tekst.replace(*vervang)
+    pad = tmp_path / f"{naam}.manifest.yaml"
+    pad.write_text(tekst, encoding="utf-8")
+    return pad
+
+
+def test_model_app_with_a_gpu_request_is_refused(tmp_path: Path) -> None:
+    pad = _kopie(tmp_path, "stt", "stt", ("  gpu: none\n  run_as", "  gpu: intel_render\n  run_as"))
+    pad.write_text(pad.read_text(encoding="utf-8").replace("  gpu: none\n  devices", "  gpu: intel_render\n  devices")
+                   .replace("  devices: []\n  gpu: none", "  devices: []\n  gpu: intel_render"), encoding="utf-8")
+    code, uitslag = _valideer(_validator(), pad)
+    assert code != 0 and _codes(uitslag, "error") & {"model_app_gpu_zonder_d08", "model_app_gpu_niet_verklaard"}, \
+        uitslag["findings"]
+
+
+def test_a_second_manifest_of_the_same_model_kind_is_refused(tmp_path: Path) -> None:
+    eerste = mf.MANIFEST_DIR / "ollama.manifest.yaml"
+    tekst = eerste.read_text(encoding="utf-8").replace("app_id: ollama", "app_id: ollama-twee")
+    tweede = tmp_path / "ollama-twee.manifest.yaml"
+    tweede.write_text(tekst, encoding="utf-8")
+    code, uitslag = _valideer(_validator(), eerste, tweede)
+    assert code != 0 and "model_app_tweede_producent" in _codes(uitslag, "error"), uitslag["findings"]
+
+
+def test_model_app_without_a_digest_is_refused(tmp_path: Path) -> None:
+    digest = MODEL_DIGESTS["tts"]
+    pad = _kopie(tmp_path, "tts", "tts", (f'  digest: "{digest}"\n', "  digest: null\n"))
+    code, uitslag = _valideer(_validator(), pad)
+    assert code != 0 and "model_app_digest_ontbreekt" in _codes(uitslag, "error"), uitslag["findings"]

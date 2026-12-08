@@ -1,11 +1,11 @@
 {
  "uitleg": "Herkomst van de byte-gelijke kopie van de manifeststandaard (B08-001, eigenaar appstore-en-fork; ADR-0021). Niet met de hand wijzigen: python tools/validator_kopie.py bijwerken --bron <appstore-en-fork> [--ref <commit>].",
  "bron_repo": "lvos04/appstore-en-fork",
- "bron_commit": "a994c2a51f45b81b2c48c6533b0ccf51ba857f5a",
+ "bron_commit": "ca9b697fcde423bef8247fb7af4859c99021f7c1",
  "bron_map": "apps/api/src/appstore",
  "bestanden": {
   "__init__.py": {
-   "sha256": "f2274324059ecd22d08efe274c0b825658079643e594a0b05b6242a7631b4292"
+   "sha256": "8d6cc4d00bea29913fa0f8b777f206af97ffd3018590047ac46f0d5239d6d05a"
   },
   "manifest/__init__.py": {
    "sha256": "ac9426c2f3620e224f7787799e47e2b10b08bb8e9c6e19139e38c31fe6d971ff"
@@ -23,7 +23,7 @@
    "sha256": "3a6666400b5b90ddc8fa4e7e29ea3165585ec545fe836dbc2369e9998cf33d2d"
   },
   "manifest/cli.py": {
-   "sha256": "c4173d1e08ef12ba0e3bbb6a33598ceec629cff668216eade1f103f53388ba9b"
+   "sha256": "968ad89994b4b3ba630bf81411f2f0365d569e3602cec7d7776b77cf007e9ba5"
   },
   "manifest/conflicts.py": {
    "sha256": "e354f4c4537c2082259d4dd1b81e662085f4be2d12e1be1c5253f9d4270ff59f"
@@ -35,16 +35,16 @@
    "sha256": "c84ef3211a730ce88211fbc954543e3d205c9def66dbb0bff8b3a928c900fe5c"
   },
   "manifest/manifest-v1.schema.json": {
-   "sha256": "85c9b90894b3a2b4c23a6c5360da11cd2c1c6934e83111afd27deb445959f5de"
+   "sha256": "32d054ee9ea6508981a31da90a1c1c6796ed7b27a85147dff8fb3b6844bed546"
   },
   "manifest/model.py": {
-   "sha256": "934826f0385d27661ee80026cd34fa89d7f179db9b932848f5021d73eaa5b580"
+   "sha256": "0720281b75160b10eed17e21ba8ec2d45dc5c3920f163e67fc3d304a994a6d9e"
   },
   "manifest/provenance.py": {
-   "sha256": "a8defedf4126ec9a7adcb0d993ea61239d80e7eb6016ea477e28b9839139a9da"
+   "sha256": "92e3efcdf346d69aea52dbdff2498b0d4ac96d2fce45e18b527805689e6a21b4"
   },
   "manifest/rules.py": {
-   "sha256": "8fe1900d60af5d5c21de237fb0095ff2055ae9cc00dbabf7b62c78641438e473"
+   "sha256": "fdaf815db26d8e68991d7e536bb63c1940ba72f759f4733d59d9ff85350af2a7"
   },
   "manifest/translate.py": {
    "sha256": "64a7b56433d70f93bffbe67cfaf9348270f7410c443b9990bab261403fd79479"

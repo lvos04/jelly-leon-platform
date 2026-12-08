@@ -58,6 +58,10 @@ image of via een officiële TrueNAS-catalogusapp met vaste versie en een reden i
 | I23 | `ai-server-manager.manifest.yaml`, `ai-server-manager-executor.manifest.yaml` | Custom App (handmatig) | kopie van ai-server-manager `f5c8f2c` | Hub `0.1.0`, executor `0.1.1`. [Formuliertags en digests in stap 1](../truenas/INSTALLATIE.md). |
 | I03 | `mediaguard.manifest.yaml` | Custom App | kopie · bron `lvos04/media-guard-ultimate` `deploy/manifest/mediaguard.manifest.yaml` @ `9824153` | doel: formulier van de standaard Custom App voor I03; de controlelijst verwijst ernaar (I03-03-04); digest volgt bij de release (`accepted_findings` in de bron) |
 | I04 | `media-source-optimizer.manifest.yaml` | Custom App | kopie · bron `lvos04/media-source-optimizer` `deploy/manifest/media-source-optimizer.manifest.yaml` @ `335e26e` | doel: formulier van de standaard Custom App voor I04; de controlelijst verwijst ernaar (I04-04-01); digest volgt bij de release |
+| B03 | `stt.manifest.yaml` | Custom App (model-app) | 3.9.1 · `docker.io/rhasspy/wyoming-whisper@sha256:ac3fdbdb…1054853b5` | optioneel, standaard uit, geen GPU, geen uitgaand verkeer; Wyoming TCP 10300; model bij eerste start opgehaald, controle na installatie vraagt om de sha256; `host_ips` blijft leeg (open contractpunt D03); NIET GEVALIDEERD (echte NAS) |
+| B03 | `tts.manifest.yaml` | Custom App (model-app) | 2.5.4 · `docker.io/rhasspy/wyoming-piper@sha256:333622ab…ee999efd` | als `stt`; Wyoming TCP 10200 |
+| B03 | `ollama.manifest.yaml` | Custom App (model-app) | 0.40.19 · `docker.io/ollama/ollama@sha256:7e8c7ba3…ee346f4` | als `stt`; HTTP 11434; zonder GPU |
+| B03 | `mt` | — | — | **Geen manifest**: volgt na S-P5-103 (image met digest); zonder die image komt er niets |
 | I05 | `my_house.manifest.yaml` (app_id `smart-home`) | Custom App | kopie · bron `lvos04/my_house` `deploy/manifest/my_house.manifest.yaml` @ `cdc739e` | doel: formulier van de standaard Custom App voor I05; de controlelijst I05 (S-P3-440) verwijst ernaar; digest volgt bij de release |
 | I14 | [Controlelijst pgvector](../checklists/I14_PGVECTOR.checklist.yaml) | controlelijst | onderdeel van I25 | Vijf controles op de database in de zoekimage, van toegangsrechten tot herstel en afspeelbelasting. |
 | I25 | [Zoekmanifest](zoeken-en-persoonlijke-ai.manifest.yaml) en [controlelijst zoeken](../checklists/I25_SEARCH.checklist.yaml) | Custom App en controlelijst | 0.1.1 · broncommit `6ccef1f` | Eén image met PostgreSQL en pgvector. De zes controles beginnen met alle bronnen uit. De gebruiker geeft per bron toestemming en voert zelf de benodigde API-sleutels in (T-22). |
@@ -187,3 +191,5 @@ Regels voor elk manifest (contract 1.2 §9): poorten **alleen** in `network.port
 `network.joins_platform_network`; GPU alleen met `privileges.gpu: intel_render` + reden + D08 en `custom_app.gpu:
 {param: gpu}`; de tag gaat het formulier in als `<tag>@<digest>`; `HUB_*`-variabelen staan nooit in een manifest (de
 Hub geeft ze mee bij `app.install`); een verdwenen catalogusversie geeft `version_unavailable`, nooit stil een nieuwere.
+
+Model-apps (S-P5-86): digests gecontroleerd met `skopeo inspect --raw` zonder de images te trekken; `make upstream-rooktest` is niet gedraaid op de grote model-images. De validator staat op appstore-en-fork@ca9b697.

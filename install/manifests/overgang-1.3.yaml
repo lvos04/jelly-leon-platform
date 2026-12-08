@@ -14,6 +14,18 @@
 # vermelding voor een manifest van deze repo onder kopieen.
 kopieen: {}
 hiaten:
+  stt:
+    - code: healthcheck_monitor_missing
+      pad: healthcheck.monitor
+      reden_nl: >-
+        Wyoming (poort 10300) is TCP, geen HTTP; een HTTP-monitor zou altijd falen. Eerlijk: geen monitorplan; de
+        healthcheck is een TCP-controle (contract_issue: een TCP-variant van het monitorplan).
+  tts:
+    - code: healthcheck_monitor_missing
+      pad: healthcheck.monitor
+      reden_nl: >-
+        Wyoming (poort 10200) is TCP, geen HTTP; een HTTP-monitor zou altijd falen. Eerlijk: geen monitorplan; de
+        healthcheck is een TCP-controle (contract_issue: een TCP-variant van het monitorplan).
   beszel-agent:
     - code: healthcheck_monitor_missing
       pad: healthcheck.monitor

@@ -79,6 +79,18 @@
       "type": "array",
       "maxItems": 16,
       "items": {"$ref": "#/$defs/Account"}
+    },
+    "model_app": {
+      "description": "Optioneel blok voor een optionele model-app (platformcontract 1.4 §9, E-003). Ontbreekt bij gewone apps. default_enabled en allow_egress moeten false zijn, gpu_required true alleen met D08; de regels (vaste tag, digest, luisteradres, één producent per kind) staan in de validator en de catalogus.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "default_enabled", "allow_egress"],
+      "properties": {
+        "kind": {"enum": ["stt", "tts", "llm", "mt", "embeddings"]},
+        "default_enabled": {"type": "boolean"},
+        "allow_egress": {"type": "boolean"},
+        "gpu_required": {"type": "boolean", "default": false}
+      }
     }
   },
   "allOf": [

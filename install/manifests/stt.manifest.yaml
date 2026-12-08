@@ -1,0 +1,132 @@
+# stt model-app (spraak naar tekst) — manifest volgens contract 1.4 §9 (E-003, `model_app`), manifeststandaard v1 (eigenaar appstore-en-fork@ca9b697).
+# Optionele model-app (ADR-0019): standaard uit, geen GPU, geen uitgaand verkeer nodig na het ophalen van het model.
+# Installatie als standaard TrueNAS Custom App (ix-app) met één gepinde upstream-image; nooit compose/YAML (ADR-0014).
+# Image en index-digest uit PLATFORM_CONTRACTEN §2 en gecontroleerd op 2026-12-08 met `skopeo inspect --raw` (sha256 van
+# de onbewerkte index). De image is NIET getrokken en niet gestart (zware meetrun); `make upstream-rooktest` is hier niet
+# gedraaid. Op een echte NAS: NIET GEVALIDEERD.
+# Model: niet in de image; opgehaald bij de eerste start in de modelcache.
+# Luisteradres (eerlijk): de gepubliceerde hostpoort (host_ips) blijft leeg en is dus niet tot loopback beperkt; de poort
+# is bereikbaar op alle adressen van de NAS. Dat is een open contractpunt (host_ips, D03); dit manifest claimt geen loopback.
+manifest_version: "1"
+app_id: stt
+name: Spraakherkenning (Wyoming Whisper)
+owner_repo: lvos04/jelly-leon-platform
+category: ai
+description_nl: >-
+  Lokale spraakherkenning (Wyoming-protocol over TCP, poort 10300). Optioneel en standaard uit; zonder deze app werken de diensten met de klassieke terugval. Het model wordt
+  bij de eerste start opgehaald; de controle na installatie vraagt om de sha256 van het model.
+version: "3.9.1"
+install:
+  method: custom_app
+image:
+  repository: docker.io/rhasspy/wyoming-whisper
+  tag: "3.9.1"
+  digest: "sha256:ac3fdbdb4d6d7c5899634a63cfe4bac78634d27c7a1b061b2bb5d8f1054853b5"
+custom_app:
+  storage:
+    - name: modellen
+      type: host_path
+      host_path: {param: modellen_pad}
+      read_only: false
+  env: []
+  resources:
+    cpus: 2
+    memory_mib: 2048
+  gpu: none
+  run_as: {mode: custom, user: 568, group: 568}
+  timezone: {param: timezone}
+  restart_policy: unless-stopped
+parameters:
+  - name: host_port
+    type: port
+    source: default
+    default: 30300
+    required: true
+    description_nl: Hostpoort van de model-app; de Hub controleert vooraf app.used_ports.
+  - name: modellen_pad
+    type: path
+    source: dataset_picker
+    dataset_role: stt_modellen
+    decision: D02
+    required: true
+    description_nl: Dataset voor de modelcache en data van deze model-app, eigenaar 568:568.
+  - name: timezone
+    type: timezone
+    source: wizard
+    required: true
+    description_nl: Tijdzone van de NAS, gemeten of bevestigd in de onboarding-wizard.
+  - name: rpo
+    type: duration
+    source: wizard
+    decision: D16
+    required: true
+    description_nl: Maximaal toelaatbaar verlies (RPO), gekozen in de wizard.
+  - name: rto
+    type: duration
+    source: wizard
+    decision: D16
+    required: true
+    description_nl: Maximaal toelaatbare hersteltijd (RTO), gekozen in de wizard.
+storage:
+  - name: modellen
+    mount: /data
+    kind: data
+    required_dataset_role: stt_modellen
+    description_nl: Modelcache; het model wordt bij de eerste start hier opgehaald en blijft na herstart staan.
+network:
+  ports:
+    - name: dienst
+      container_port: 10300
+      host_port: {param: host_port}
+      protocol: tcp
+      purpose_nl: Wyoming-protocol (TCP) voor spraakherkenning
+  host_network: false
+  host_network_reason: null
+privileges:
+  privileged: false
+  cap_add: []
+  devices: []
+  gpu: none
+privilege_reason: >-
+  Geen extra rechten (geen privileged, cap_add, apparaten of Docker-socket; draait als 568:568, geen GPU). Restrisico: het TrueNAS-formulier zet geen no-new-privileges, dus zonder no-new-privileges kan een setuid-programma binnen de container root worden.
+healthcheck:
+  type: tcp
+  port: dienst
+  interval_s: 30
+  timeout_s: 5
+  retries: 3
+  start_period_s: 120
+backup:
+  db_export:
+    method: none
+  snapshot_datasets: [modellen]
+  rpo: {param: rpo}
+  rto: {param: rto}
+dependencies: []
+sso: none
+risk:
+  install: R2
+  update: R2
+  uninstall: R2
+upgrade:
+  migrations: false
+  tag_only_rollback_safe: true
+decisions_required: [D01, D02, D03, D16]
+docs: [B03_LOKALE_MODELLEN]
+post_install_checks:
+  - id: model-sha256
+    soort: handmatig
+    beschrijving_nl: >-
+      Het model wordt bij de eerste start opgehaald. Controleer na de installatie de sha256 van het opgehaalde model
+      (ADR-0019) en vergelijk die met de verwachte waarde; zonder overeenkomst is de app niet gezond en blijft de
+      klassieke terugval gelden.
+  - id: poort-bereikbaar
+    soort: handmatig
+    beschrijving_nl: >-
+      Controleer dat poort 10300 (Wyoming TCP) antwoordt. Zonder deze model-app blijven de diensten werken met de klassieke terugval.
+validation_status: unvalidated
+compatibility:
+  truenas_min_version: "24.10.2.2"
+  truenas_max_version: null
+  ix_app_min_version: "1.2.0"
+model_app: {kind: stt, default_enabled: false, allow_egress: false, gpu_required: false}

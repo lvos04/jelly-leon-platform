@@ -262,6 +262,18 @@ class Provenance(_Strict):
     license: str | None = None
 
 
+MODEL_KINDS = ("stt", "tts", "llm", "mt", "embeddings")
+
+
+class ModelApp(_Strict):
+    """Optioneel blok van een model-app (contract §9, E-003). ``default_enabled`` en ``allow_egress`` moeten false zijn."""
+
+    kind: Literal["stt", "tts", "llm", "mt", "embeddings"]
+    default_enabled: bool
+    allow_egress: bool
+    gpu_required: bool = False
+
+
 class Manifest(_Strict):
     manifest_version: Literal["1"]
     app_id: Annotated[str, Field(pattern=APP_ID_PATTERN, max_length=40)]
@@ -294,6 +306,7 @@ class Manifest(_Strict):
     accepted_findings: list[AcceptedFinding] = Field(default_factory=list)
     post_install_checks: list[PostInstallCheck] = Field(default_factory=list)
     accounts: list[Account] = Field(default_factory=list)
+    model_app: ModelApp | None = None
 
     def parameter(self, name: str) -> Parameter | None:
         return next((p for p in self.parameters if p.name == name), None)
