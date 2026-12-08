@@ -140,10 +140,12 @@ def controleer(validator: Path, manifest_dir: Path = MANIFEST_DIR) -> list[Uitko
     uitzonderingen = lees_uitzonderingen(manifest_dir / UITZONDERINGEN.name)
     uitkomsten: list[Uitkomst] = []
     gezien: set[str] = set()
+    producent: dict[str, str] = {}  # model_app.kind -> eerste app_id (contract 1.4 §9 E-003: één producent per soort)
     for pad in manifesten(manifest_dir):
         data = yaml.safe_load(pad.read_text(encoding="utf-8"))
         app_id = str(data.get("app_id"))
         gezien.add(app_id)
+        kind = (data.get("model_app") or {}).get("kind")
         res = subprocess.run(  # noqa: S603 - vaste validator, eigen bestanden
             [str(validator), "validate", "--strict", "--format", "json", str(pad)],
             capture_output=True,
@@ -180,6 +182,11 @@ def controleer(validator: Path, manifest_dir: Path = MANIFEST_DIR) -> list[Uitko
         if not verwacht and res.returncode != 0:
             u.afwijkingen.append(f"--strict gaf exitcode {res.returncode}")
         u.afwijkingen.extend(eigen_controles(data))
+        # ook als de validator het manifest door een toegestaan hiaat nooit strict-geldig noemt (stt, tts)
+        if kind is not None and producent.setdefault(str(kind), app_id) != app_id:
+            u.afwijkingen.append(
+                f"model_app_tweede_producent: soort '{kind}' heeft al {producent[str(kind)]} als producent"
+            )
         uitkomsten.append(u)
     for app_id in sorted(set(uitzonderingen) - gezien):
         uitkomsten.append(Uitkomst("-", app_id, 0, 0, [], [f"uitzondering voor onbekend manifest {app_id}"]))

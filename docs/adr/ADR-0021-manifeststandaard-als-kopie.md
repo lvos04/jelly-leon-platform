@@ -57,9 +57,9 @@ conflictanalyse al gebouwd en getest. Tot nu toe gebruikte deze repo de validato
 
 ## Overname KLEIN-101 (2026-11-17, na S-P3-490)
 
-- Kopie, `Makefile` en CI-pin staan nu op **`a994c2a51f45b81b2c48c6533b0ccf51ba857f5a`** van
+- Kopie, `Makefile` en CI-pin staan nu op **`ca9b697fcde423bef8247fb7af4859c99021f7c1`** van
   `appstore-en-fork`. Overgenomen via `python tools/validator_kopie.py bijwerken --bron ../appstore-en-fork
-  --ref a994c2a51f45b81b2c48c6533b0ccf51ba857f5a`; de bron is alleen met Git gelezen. Alle 17 bestanden onder
+  --ref ca9b697fcde423bef8247fb7af4859c99021f7c1`; de bron is alleen met Git gelezen. Alle 17 bestanden onder
   het kopiepatroon zijn op die commit vergeleken met de sha256 in `KOPIE.json` en de lokale bytes.
 - Hiermee komen ook de tussenliggende weigeringen van geheimen en accountgegevens (W2/W3), `accounts`,
   de woordenlijst met INIT/LOGIN/BASIC_AUTH en de hele namen JUPYTER_TOKEN/PASSWORD, variant B voor een geheim

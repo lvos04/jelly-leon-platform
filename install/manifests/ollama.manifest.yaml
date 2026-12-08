@@ -4,9 +4,12 @@
 # Image en index-digest uit PLATFORM_CONTRACTEN §2 en gecontroleerd op 2026-12-08 met `skopeo inspect --raw` (sha256 van
 # de onbewerkte index). De image is NIET getrokken en niet gestart (zware meetrun); `make upstream-rooktest` is hier niet
 # gedraaid. Op een echte NAS: NIET GEVALIDEERD.
-# Model: niet in de image; opgehaald bij de eerste start (pull) in de modelcache; geen GPU.
+# Model: niet in de image en NIET automatisch bij de eerste start opgehaald: pas na een bewuste `ollama pull` of
+# `/api/pull` (dat vraagt tijdelijk uitgaand verkeer). OLLAMA_MODELS wijst expliciet naar de gemounte modelmap; geen GPU.
 # Luisteradres (eerlijk): de gepubliceerde hostpoort (host_ips) blijft leeg en is dus niet tot loopback beperkt; de poort
 # is bereikbaar op alle adressen van de NAS. Dat is een open contractpunt (host_ips, D03); dit manifest claimt geen loopback.
+# Hostpoort: standaard 30xxx. De validator eist dat niet (schema 1-65535); het is de TrueNAS-conventie voor apppoorten
+# (zoals gotify 30215 en adguard-home 30004) en blijft zo buiten de lage poorten van het contract (containerpoort 11434). Wijzigbaar.
 manifest_version: "1"
 app_id: ollama
 name: Lokale taalmodellen (Ollama)
@@ -14,7 +17,7 @@ owner_repo: lvos04/jelly-leon-platform
 category: ai
 description_nl: >-
   Lokale taalmodellen via de Ollama-API (HTTP, poort 11434), zonder GPU. Optioneel en standaard uit; zonder deze app werken de diensten met de klassieke terugval. Het model wordt
-  bij de eerste start opgehaald; de controle na installatie vraagt om de sha256 van het model.
+  niet automatisch opgehaald maar na een bewuste `ollama pull` of `/api/pull` (geen uitgaand verkeer nodig na het ophalen van het model); de controle na installatie vraagt om de sha256 van het model.
 version: "0.40.19"
 install:
   method: custom_app
@@ -28,7 +31,8 @@ custom_app:
       type: host_path
       host_path: {param: modellen_pad}
       read_only: false
-  env: []
+  env:
+    - {name: OLLAMA_MODELS, value: /.ollama}
   resources:
     cpus: 4
     memory_mib: 8192
@@ -72,7 +76,7 @@ storage:
     mount: /.ollama
     kind: data
     required_dataset_role: ollama_modellen
-    description_nl: Modelcache; het model wordt bij de eerste start hier opgehaald en blijft na herstart staan.
+    description_nl: Modelcache; het opgehaalde model komt hier te staan en blijft na herstart staan.
 network:
   ports:
     - name: dienst
@@ -119,7 +123,7 @@ post_install_checks:
   - id: model-sha256
     soort: handmatig
     beschrijving_nl: >-
-      Het model wordt bij de eerste start opgehaald. Controleer na de installatie de sha256 van het opgehaalde model
+      Het model komt er pas na een bewuste `ollama pull` of `/api/pull`. Controleer na de installatie de sha256 van het opgehaalde model
       (ADR-0019) en vergelijk die met de verwachte waarde; zonder overeenkomst is de app niet gezond en blijft de
       klassieke terugval gelden.
   - id: gezondheidsroute

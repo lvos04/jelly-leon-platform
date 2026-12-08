@@ -564,3 +564,16 @@ def test_model_app_without_a_digest_is_refused(tmp_path: Path) -> None:
     pad = _kopie(tmp_path, "tts", "tts", (f'  digest: "{digest}"\n', "  digest: null\n"))
     code, uitslag = _valideer(_validator(), pad)
     assert code != 0 and "model_app_digest_ontbreekt" in _codes(uitslag, "error"), uitslag["findings"]
+
+
+def test_repo_gate_refuses_a_second_stt_producer(tmp_path: Path) -> None:
+    kopie = tmp_path / "manifests"
+    shutil.copytree(mf.MANIFEST_DIR, kopie)
+    tekst = (kopie / "stt.manifest.yaml").read_text(encoding="utf-8").replace("app_id: stt", "app_id: stt-twee")
+    (kopie / "stt-twee.manifest.yaml").write_text(tekst, encoding="utf-8")
+    hiaten = (kopie / "overgang-1.3.yaml").read_text(encoding="utf-8")
+    blok = hiaten.split("  stt:\n", 1)[1].split("  tts:\n", 1)[0]
+    (kopie / "overgang-1.3.yaml").write_text(hiaten.replace(blok, blok + "  stt-twee:\n" + blok, 1), encoding="utf-8")
+    res = subprocess.run([sys.executable, str(ROOT / "tools" / "manifesten.py"), "--map", str(kopie),
+                          "--validator", str(_validator())], capture_output=True, text=True, check=False)
+    assert res.returncode != 0 and "model_app_tweede_producent" in res.stdout + res.stderr, res.stdout

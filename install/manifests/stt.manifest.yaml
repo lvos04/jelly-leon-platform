@@ -4,9 +4,12 @@
 # Image en index-digest uit PLATFORM_CONTRACTEN §2 en gecontroleerd op 2026-12-08 met `skopeo inspect --raw` (sha256 van
 # de onbewerkte index). De image is NIET getrokken en niet gestart (zware meetrun); `make upstream-rooktest` is hier niet
 # gedraaid. Op een echte NAS: NIET GEVALIDEERD.
-# Model: niet in de image; opgehaald bij de eerste start in de modelcache.
+# Model: niet in de image; wanneer en hoe het wordt opgehaald is NIET GEVALIDEERD (geen pull toegestaan);
+# een standaard --model is niet gepind.
 # Luisteradres (eerlijk): de gepubliceerde hostpoort (host_ips) blijft leeg en is dus niet tot loopback beperkt; de poort
 # is bereikbaar op alle adressen van de NAS. Dat is een open contractpunt (host_ips, D03); dit manifest claimt geen loopback.
+# Hostpoort: standaard 30xxx. De validator eist dat niet (schema 1-65535); het is de TrueNAS-conventie voor apppoorten
+# (zoals gotify 30215 en adguard-home 30004) en blijft zo buiten de lage poorten van het contract (containerpoort 10300). Wijzigbaar.
 manifest_version: "1"
 app_id: stt
 name: Spraakherkenning (Wyoming Whisper)
@@ -14,7 +17,7 @@ owner_repo: lvos04/jelly-leon-platform
 category: ai
 description_nl: >-
   Lokale spraakherkenning (Wyoming-protocol over TCP, poort 10300). Optioneel en standaard uit; zonder deze app werken de diensten met de klassieke terugval. Het model wordt
-  bij de eerste start opgehaald; de controle na installatie vraagt om de sha256 van het model.
+  opgehaald (geen uitgaand verkeer nodig na het ophalen van het model; wanneer dat gebeurt is NIET GEVALIDEERD); de controle na installatie vraagt om de sha256 van het model.
 version: "3.9.1"
 install:
   method: custom_app
@@ -72,7 +75,7 @@ storage:
     mount: /data
     kind: data
     required_dataset_role: stt_modellen
-    description_nl: Modelcache; het model wordt bij de eerste start hier opgehaald en blijft na herstart staan.
+    description_nl: Modelcache; het opgehaalde model komt hier te staan en blijft na herstart staan.
 network:
   ports:
     - name: dienst
@@ -117,7 +120,7 @@ post_install_checks:
   - id: model-sha256
     soort: handmatig
     beschrijving_nl: >-
-      Het model wordt bij de eerste start opgehaald. Controleer na de installatie de sha256 van het opgehaalde model
+      Het model wordt opgehaald (wanneer en welk standaardmodel: NIET GEVALIDEERD, de verwachte sha256 ligt nog niet vast). Controleer na de installatie de sha256 van het opgehaalde model
       (ADR-0019) en vergelijk die met de verwachte waarde; zonder overeenkomst is de app niet gezond en blijft de
       klassieke terugval gelden.
   - id: poort-bereikbaar

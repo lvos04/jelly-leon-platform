@@ -109,7 +109,9 @@ def upstream_custom_apps() -> list[str]:
     uit = []
     for pad in sorted(MANIFEST_DIR.glob("*.manifest.yaml")):
         m = yaml.safe_load(pad.read_text(encoding="utf-8"))
-        # model-apps (S-P5-86): grote images, bewust niet in deze rooktest (eigen zware proef volgt; zie install/manifests/README.md)
+        # Model-apps (S-P5-86) vallen tijdelijk buiten deze rooktest: de images zijn groot en de standaardrun trekt ze
+        # dan elke keer. Er bestaat nog geen aparte zware proef; die staat als vervolgpunt open
+        # (zie install/manifests/README.md).
         if m.get("model_app") is None and m["install"]["method"] == "custom_app" \
                 and not m["image"]["repository"].startswith("ghcr.io/lvos04/"):
             uit.append(str(m["app_id"]))
