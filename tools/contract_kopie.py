@@ -1,8 +1,8 @@
-"""Byte-gelijke kopie van het platformcontract en de conformiteitslijst (contract 1.3, kop en §10; C1.3-ALG-01).
+"""Byte-gelijke kopie van het platformcontract en de conformiteitslijsten (contract 1.4, kop en §10; C1.4-ALG-01).
 
-Bron van waarheid: ``lvos04/ai-server-manager`` → ``docs/platform-v2/PLATFORM_CONTRACTEN.md`` en
-``docs/platform-v2/CONTRACT_1.3_CONFORMITEIT.md``. Deze repo houdt in ``docs/platform-v2/`` een **byte-gelijke** kopie
-(zonder herkomstkop: het contract verbiedt elke lokale wijziging) en legt de herkomst vast in
+Bron van waarheid: ``lvos04/ai-server-manager`` → ``docs/platform-v2/PLATFORM_CONTRACTEN.md``,
+``CONTRACT_1.3_CONFORMITEIT.md`` en ``CONTRACT_1.4_CONFORMITEIT.md``. Deze repo houdt in ``docs/platform-v2/`` een
+**byte-gelijke** kopie (zonder herkomstkop: het contract verbiedt elke lokale wijziging) en legt de herkomst vast in
 ``docs/platform-v2/CONTRACT_KOPIE.json``: bron-repo, vaste bron-commit, contractversie en per bestand de sha256.
 
 Gebruik (alleen ontwikkelaars; de bron wordt alleen gelezen)::
@@ -33,7 +33,8 @@ BRON_REPO = "lvos04/ai-server-manager"
 BRON_DIR = "docs/platform-v2"
 CONTRACT = "PLATFORM_CONTRACTEN.md"
 CONFORMITEIT = "CONTRACT_1.3_CONFORMITEIT.md"
-BESTANDEN = (CONTRACT, CONFORMITEIT)
+CONFORMITEIT_14 = "CONTRACT_1.4_CONFORMITEIT.md"
+BESTANDEN = (CONTRACT, CONFORMITEIT, CONFORMITEIT_14)
 VERSIE_RE = re.compile(rb"^Versie: `contracts (\d+\.\d+)`", re.M)
 
 
@@ -112,7 +113,7 @@ def bijwerken(bron: Path, ref: str) -> str:
     for naam, data in inhoud.items():
         (KOPIE_DIR / naam).write_bytes(data)
     pin = {
-        "uitleg": "Herkomst van de byte-gelijke kopieën van het platformcontract (C1.3-ALG-01). Niet met de hand "
+        "uitleg": "Herkomst van de byte-gelijke kopieën van het platformcontract (C1.4-ALG-01). Niet met de hand "
                   "wijzigen: python tools/contract_kopie.py bijwerken --bron <ai-server-manager> [--ref <commit>].",
         "bron_repo": BRON_REPO,
         "bron_commit": commit,

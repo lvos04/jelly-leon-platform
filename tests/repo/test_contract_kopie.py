@@ -1,6 +1,6 @@
-"""Contract 1.3 (kop, §10; C1.3-ALG-01, C1.3-JLP-13): de kopieën van ``PLATFORM_CONTRACTEN.md`` en
-``CONTRACT_1.3_CONFORMITEIT.md`` in ``docs/platform-v2/`` zijn byte-gelijk aan de bron op de vaste bron-commit uit
-``docs/platform-v2/CONTRACT_KOPIE.json``.
+"""Contract 1.4 (kop, §10; C1.4-ALG-01, eerder C1.3-JLP-13): de kopieën van ``PLATFORM_CONTRACTEN.md``,
+``CONTRACT_1.3_CONFORMITEIT.md`` en ``CONTRACT_1.4_CONFORMITEIT.md`` in ``docs/platform-v2/`` zijn byte-gelijk aan de
+bron op de vaste bron-commit uit ``docs/platform-v2/CONTRACT_KOPIE.json``.
 
 Bron: ``CONTRACT_BRON`` (of ``PEIL_BRON``; git-checkout van ai-server-manager, standaard de naburige map) en
 ``CONTRACT_BRON_REF`` (standaard ``HEAD``). In CI zet de workflow ``PEIL_BRON_VERPLICHT=1``: dan faalt de test als de
@@ -47,14 +47,15 @@ def bron_beschikbaar() -> None:
 
 def test_kopie_is_byte_gelijk_aan_de_pin() -> None:
     pin = ck.controleer_kopie()
-    assert pin.versie == "1.3"
+    assert pin.versie == "1.4"
     contract = (ck.KOPIE_DIR / ck.CONTRACT).read_bytes()
-    assert b"Versie: `contracts 1.3`" in contract
+    assert b"Versie: `contracts 1.4`" in contract
     lijst = (ck.KOPIE_DIR / ck.CONFORMITEIT).read_text(encoding="utf-8")
     assert "## 4. jelly-leon-platform" in lijst and "| C1.3-JLP-13 |" in lijst
+    assert "| C1.4-ALG-01 |" in (ck.KOPIE_DIR / ck.CONFORMITEIT_14).read_text(encoding="utf-8")
     # CONTRACT_1.2_CONFORMITEIT.md mag als historie blijven, maar is niet meer het bindende werkdocument
     readme = (ck.KOPIE_DIR / "README.md").read_text(encoding="utf-8")
-    assert "contracts 1.3" in readme and "CONTRACT_1.3_CONFORMITEIT.md" in readme
+    assert "contracts 1.4" in readme and "CONTRACT_1.4_CONFORMITEIT.md" in readme
 
 
 @pytest.mark.parametrize("schade", ["contract", "conformiteit", "pin-commit", "pin-versie", "pin-ontbreekt"])
@@ -115,9 +116,10 @@ def test_driftregel_zelfde_versie_faalt_nieuwere_versie_waarschuwt() -> None:
     contract = (ck.KOPIE_DIR / ck.CONTRACT).read_bytes()
     lijst = (ck.KOPIE_DIR / ck.CONFORMITEIT).read_bytes()
     assert _drift(pin, contract, lijst) == []
-    stil_gewijzigd = contract.replace(b"Peildatum 2026-11-10", b"Peildatum 2026-11-11", 1)
+    stil_gewijzigd = contract.replace(b"Peildatum 2026-11-27", b"Peildatum 2026-11-28", 1)
+    assert stil_gewijzigd != contract
     assert [s for s, _ in _drift(pin, stil_gewijzigd, lijst)] == ["fout"]
-    nieuwer = stil_gewijzigd.replace(b"Versie: `contracts 1.3`", b"Versie: `contracts 1.4`", 1)
+    nieuwer = stil_gewijzigd.replace(b"Versie: `contracts 1.4`", b"Versie: `contracts 1.5`", 1)
     assert [s for s, _ in _drift(pin, nieuwer, lijst)] == ["waarschuwing"]
     assert [s for s, _ in _drift(pin, contract, lijst + b"\n")] == ["waarschuwing"]
 
