@@ -233,6 +233,9 @@ services:
       HUB_URL: ${INTEGRAAL_HCH_HUB_URL:-}
       HUB_ENROLLMENT_TOKEN: ${INTEGRAAL_HCH_ENROLLMENT:-}
       HUB_KEY_FINGERPRINT: ${INTEGRAAL_HCH_AFDRUK:-}
+      # Alleen het documentatienet van de NetAlertX-fixture (EX33); nooit een thuisnet.
+      HCH_NETWORK_ALLOWED_SUBNETS: 192.0.2.0/24
+      HCH_NETWORK_SYNC_INTERVAL_S: "2"
     volumes: [integraties:/appdata]
   appstore:
     profiles: [appstore]
@@ -285,13 +288,29 @@ services:
       <<: *bouw
       context: ${INTEGRAAL_BRONMAP:-../../..}/zoeken-en-persoonlijke-ai
       dockerfile: deploy/allinone/Dockerfile
+    environment:
+      HUB_URL: http://hub:30400
+      HUB_ENROLLMENT_TOKEN: ${INTEGRAAL_ZOEKEN_ENROLLMENT:-}
+      HUB_KEY_FINGERPRINT: ${INTEGRAAL_ZOEKEN_AFDRUK:-}
+      SEARCH_AI_WORKER_INTERVAL_S: "2"
     ports: ["127.0.0.1:${INTEGRAAL_ZOEKEN_POORT:-30450}:30450"]
-    volumes: [zoeken:/appdata]
+    # Alleen-lezen testdocumenten: het origineel moet na intrekken ongewijzigd bestaan (EX44).
+    volumes: [zoeken:/appdata, ../fixtures/zoeken:/bronnen:ro]
   jelly-leon:
     profiles: [mediaserver]
     image: jelly-leon:p6
     ports: ["127.0.0.1:${INTEGRAAL_JELLY_LEON_POORT:-30460}:8096"]
     volumes: [mediaserver:/config]
+    # Zoals het opslagtype tmpfs van het TrueNAS-formulier; de image weigert een anoniem volume en < 2 GiB vrij.
+    tmpfs: ["/cache:size=2684354560"]
+
+  # EX32: twee onafhankelijke resolvers op dezelfde gepinde catalogusimage (install/manifests/adguard-home).
+  adguard:
+    profiles: [netwerk]
+    image: &adguard adguard/adguardhome:v1.0.0@sha256:f00a586f0d1caa74f149340bfb225014960310488ffa838406b89256900a96c2
+  adguard-reserve:
+    profiles: [netwerk]
+    image: *adguard
 
   beszel-sim:
     <<: *derden

@@ -67,7 +67,8 @@ class Project:
         # Een nieuwe proef begint altijd met een ongekoppelde lifecycle-dienst.
         for k in ("INTEGRAAL_ENROLLMENT", "INTEGRAAL_VINGERAFDRUK",
                   "INTEGRAAL_APPSTORE_ENROLLMENT", "INTEGRAAL_APPSTORE_AFDRUK",
-                  "INTEGRAAL_HCH_HUB_URL", "INTEGRAAL_HCH_ENROLLMENT", "INTEGRAAL_HCH_AFDRUK"):
+                  "INTEGRAAL_HCH_HUB_URL", "INTEGRAAL_HCH_ENROLLMENT", "INTEGRAAL_HCH_AFDRUK",
+                  "INTEGRAAL_ZOEKEN_ENROLLMENT", "INTEGRAAL_ZOEKEN_AFDRUK"):
             self.env.pop(k, None)
         self.cmd = ["docker", "compose", "-f", str(MAP / "compose.yaml"), "-p", naam]
         self.diensten = json.loads(self.compose("--profile", "*", "config", "--format", "json"))["services"]
@@ -192,6 +193,10 @@ class Project:
         if naam == "schema-release":
             if not re.fullmatch(r"ghcr\.io/lvos04/jelly-leon-platform:0\.1\.0@sha256:[0-9a-f]{64}", ref):
                 raise Proeffout("Gepinde platformrelease 0.1.0 ontbreekt")
+        elif naam in {"adguard", "adguard-reserve"}:
+            # De catalogusapp pint de image in de kop van het manifest, niet in een image-veld.
+            if ref not in (ROOT / "install/manifests/adguard-home.manifest.yaml").read_text():
+                raise Proeffout("Digest van AdGuard Home wijkt af van het installatiemanifest")
         else:
             manifest = yaml.safe_load((ROOT / f"install/manifests/{naam}.manifest.yaml").read_text())["image"]
             if ref != f"{manifest['repository']}:{manifest['tag']}@{manifest['digest']}":
