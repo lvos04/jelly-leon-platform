@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.2.0] - 2026-12-10
+
+- **P5: plannen voor verwijderen en verhuizen**: het verwijderplan haalt alleen de app weg en bewaart datasets,
+  volumes en images; het vraagt een geverifieerd herstelpunt met een archief van de vorige instellingen, beschermt
+  platform-apps en eist de aanvraagsleutel op een geldige preview. Ongemeten of lege opslag (gestopte app, ongelezen
+  opslag, herstelpunt zonder opslagbronnen) blokkeert met `opslag_onbekend`. Handmatige verhuispreview met
+  behoudtoets op twee proefhosts en een overdraagbare herstelkaart voor een geverifieerde app-export. Sim-getest;
+  NIET GEVALIDEERD (echte NAS).
+- **Manifesten voor optionele model-apps** (S-P5-86): stt, tts en ollama met `model_app`-blok (standaard uit, geen
+  GPU, geen uitgaand verkeer, vaste CPU- en geheugengrens); validator gepind op appstore-en-fork@ca9b697.
+- **Controlelijsten**: proefinstallatie naast Emby, voorwaardelijke Jellyfin-lijst, pgvector en persoonlijk zoeken,
+  externe toegang en bestaande apps, AdGuard Home als geïsoleerde DNS-catalogusapp en NetAlertX; elk bewijs gekoppeld
+  aan de geteste bouwcommit.
+- **Robuustheid**: een onleesbare eigen koppelstatus blijft privé bewaard, onderbroken archivering hervat, migraties
+  stoppen zonder herstelarchief en de back-up wordt alleen overgeslagen bij een nieuw aangemaakte lege database.
+- **P6: integrale E2E** (S-P6-17, S-P6-22): scenario's EX01-EX50 met volledige run, rapport
+  `docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json` en één EVIDENCE-regel per EX-ID. Negen rijen mislukken in
+  de simulatie door ketenbevindingen buiten deze repo (EX01, EX02, EX06, EX07, EX09, EX11, EX12, EX14, EX49);
+  Echt- en Sim+-rijen staan op Geblokkeerd.
+- **Contract 1.4** (G-35): `PLATFORM_CONTRACTEN.md` en `CONTRACT_1.4_CONFORMITEIT.md` bytegelijk overgenomen van
+  ai-server-manager@59e30bf; `tools/contract_kopie.py` bewaakt ook de 1.4-lijst.
+- Versie 0.2.0; manifest-digest `null` tot de release (`digest_pending_release`), zoals bij 0.1.1.
+
 ## 0.1.1 — 26 november 2026
 
 - **Koppelen op een dataset met preset Apps** (TrueNAS NFSv4-ACL): ZFS negeerde de 0600 van een nieuw
