@@ -21,7 +21,7 @@
   Echt- en Sim+-rijen staan op Geblokkeerd.
 - **Contract 1.4** (G-35): `PLATFORM_CONTRACTEN.md` en `CONTRACT_1.4_CONFORMITEIT.md` bytegelijk overgenomen van
   ai-server-manager@59e30bf; `tools/contract_kopie.py` bewaakt ook de 1.4-lijst.
-- Versie 0.2.0; manifest-digest `null` tot de release (`digest_pending_release`), zoals bij 0.1.1.
+- Versie 0.2.0; het manifest en `release/digests.json` noemen digest `sha256:1408b3beb8e0e715eeeb05112ae0e023df9888a914a905992a16e65597b4311d` uit de releasebijlage.
 
 ## 0.1.1 — 26 november 2026
 

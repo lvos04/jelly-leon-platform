@@ -1,13 +1,13 @@
 {
   "schema_version": "1",
   "app_id": "jelly-leon-platform",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "images": {
     "ghcr.io/lvos04/jelly-leon-platform": {
-      "tag": "0.1.1",
-      "digest": "sha256:df07b0ff8204b0f38c50fab430f43424f8cc5755b5e06c38827305c90bb3cb89"
+      "tag": "0.2.0",
+      "digest": "sha256:1408b3beb8e0e715eeeb05112ae0e023df9888a914a905992a16e65597b4311d"
     }
   },
-  "source_commit": "bef9eb0cab3228267ac0b726a8feee0f08b5fc6d",
-  "built_at": "2026-11-26T18:50:33.518136+00:00"
+  "source_commit": "65e4d86b781030840d9b4740bf8afd17e2400679",
+  "built_at": "2026-12-10T16:27:37.350610+00:00"
 }
