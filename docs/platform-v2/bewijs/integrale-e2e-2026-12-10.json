@@ -1,0 +1,1242 @@
+{
+ "runs": [
+  "20261210t143511z-a826c0dd56"
+ ],
+ "datum": "2026-12-10",
+ "eigenaar": "jelly-leon-platform",
+ "broncommits_proef": [
+  "62a20ac3f89b9cbbe5a6268123d5a6c3cf4289b3"
+ ],
+ "images": {
+  "adguard": {
+   "image_id": "sha256:f00a586f0d1caa74f149340bfb225014960310488ffa838406b89256900a96c2",
+   "broncommit": "7d2f42b0ae1ce754183d0d6cf5287533f0beb67e"
+  },
+  "adguard-reserve": {
+   "image_id": "sha256:f00a586f0d1caa74f149340bfb225014960310488ffa838406b89256900a96c2",
+   "broncommit": "7d2f42b0ae1ce754183d0d6cf5287533f0beb67e"
+  },
+  "appstore": {
+   "image_id": "sha256:f113aa546e2116978753ad17f942fa61b655308ba01fe38c36938ab763c68f31",
+   "broncommit": "7c28df323f6c9bb2772d34cf42b049c90190def9",
+   "bronstatus": "schoon"
+  },
+  "arr-inhoud": {
+   "image_id": "sha256:bc49ce3fc5863bd3ba8a63e5d3a122d8f195f8acb5306650ba630a2948ff57fc",
+   "broncommit": "34eb5c927d22358f71e29513fb16c540d3a67ffd",
+   "bronstatus": "schoon"
+  },
+  "arr-sim": {
+   "image_id": "sha256:d3d5bde5bc8c5855fe763a032c26475d8a6e7a02c4f77ceb6f9f454473d2c62d",
+   "broncommit": "a10b920874724dfbbb11b4ab85720d50d17649b1",
+   "bronstatus": "schoon"
+  },
+  "emby-opslag": {
+   "image_id": "sha256:bc49ce3fc5863bd3ba8a63e5d3a122d8f195f8acb5306650ba630a2948ff57fc",
+   "broncommit": "34eb5c927d22358f71e29513fb16c540d3a67ffd",
+   "bronstatus": "schoon"
+  },
+  "executor": {
+   "image_id": "sha256:65b163d35111389ee9f641c5103a7949a7590b808882ccbce0aaf74317666aa4",
+   "broncommit": "5b8fe6cccb3eb460af004c011af83040ac7a9179",
+   "bronstatus": "gewijzigd"
+  },
+  "gotify-sim": {
+   "image_id": "sha256:bc49ce3fc5863bd3ba8a63e5d3a122d8f195f8acb5306650ba630a2948ff57fc",
+   "broncommit": "34eb5c927d22358f71e29513fb16c540d3a67ffd",
+   "bronstatus": "schoon"
+  },
+  "home-control-hub": {
+   "image_id": "sha256:5bb74ec68dc5500aa448e45e3737f4696b357dd6d47f9338fc08c477f0a35692",
+   "broncommit": "30cdbec6c905b47738ee381a128d75775b6b3be5",
+   "bronstatus": "gewijzigd"
+  },
+  "hub": {
+   "image_id": "sha256:e212b469356c616b5fdeef42b1e9c7af8553f164c30435a59c3fb6adbd554615",
+   "broncommit": "5b8fe6cccb3eb460af004c011af83040ac7a9179",
+   "bronstatus": "gewijzigd"
+  },
+  "huis-browser": {
+   "image_id": "sha256:888fb1bd62ba86dd35bbffcf382805a1dab03a69334c9b468eb7973bfbf5d95e",
+   "broncommit": "34eb5c927d22358f71e29513fb16c540d3a67ffd",
+   "bronstatus": "schoon"
+  },
+  "inhoud-fixture": {
+   "image_id": "sha256:98529f0c7a7a115abc5202a8e244ded26416f37cb4574fc74ee1f39c9d7b73ce",
+   "broncommit": "49f709a95e57b613324c8453431bca7ac919d62b",
+   "bronstatus": "gewijzigd"
+  },
+  "jelly-leon": {
+   "image_id": "sha256:6bf0393ff9203a05a1537f5e0fa7b9782138f6fa43d094773bc38d2d49932dfc",
+   "broncommit": "787dde77dcdf2458b5aaf3f43f0baa2a9aee1da6"
+  },
+  "kijkserver-inhoud": {
+   "image_id": "sha256:bc49ce3fc5863bd3ba8a63e5d3a122d8f195f8acb5306650ba630a2948ff57fc",
+   "broncommit": "34eb5c927d22358f71e29513fb16c540d3a67ffd",
+   "bronstatus": "schoon"
+  },
+  "lifecycle": {
+   "image_id": "sha256:fdb8770c2e2fc18113da9a8267ebaf2f5bbc5995fb5d3e64951850339b28bb06",
+   "broncommit": "34eb5c927d22358f71e29513fb16c540d3a67ffd",
+   "bronstatus": "gewijzigd"
+  },
+  "mediaguard": {
+   "image_id": "sha256:81c40c58853667266f3214b93f2099619be47e3ffb807b3641adfabf7c205e04",
+   "broncommit": "49f709a95e57b613324c8453431bca7ac919d62b",
+   "bronstatus": "gewijzigd"
+  },
+  "mg-categorie-sim": {
+   "image_id": "sha256:d3d5bde5bc8c5855fe763a032c26475d8a6e7a02c4f77ceb6f9f454473d2c62d",
+   "broncommit": "a10b920874724dfbbb11b4ab85720d50d17649b1",
+   "bronstatus": "schoon"
+  },
+  "mg-inhoud": {
+   "image_id": "sha256:98529f0c7a7a115abc5202a8e244ded26416f37cb4574fc74ee1f39c9d7b73ce",
+   "broncommit": "49f709a95e57b613324c8453431bca7ac919d62b",
+   "bronstatus": "gewijzigd"
+  },
+  "mg-inhoud-herstel": {
+   "image_id": "sha256:98529f0c7a7a115abc5202a8e244ded26416f37cb4574fc74ee1f39c9d7b73ce",
+   "broncommit": "49f709a95e57b613324c8453431bca7ac919d62b",
+   "bronstatus": "gewijzigd"
+  },
+  "mg-kwaliteitsmeting": {
+   "image_id": "sha256:3d466de42effcb2f6c8bf6543eeaea8e058e381ca81f52369a559358afcd6e09",
+   "broncommit": "49f709a95e57b613324c8453431bca7ac919d62b",
+   "bronstatus": "gewijzigd"
+  },
+  "mso": {
+   "image_id": "sha256:b63b330ae0644000705415747be101ac9fea1cd0a430a613d2c872db97c1544d",
+   "broncommit": "f967d2c72cf1fc8681d4f7a6056d454ee0f6cdb4",
+   "bronstatus": "gewijzigd"
+  },
+  "my-house": {
+   "image_id": "sha256:55b0ac1c7337c4eb2a37082851d1794759fe3bcd861d56527909d3ca6aa2ebf8",
+   "broncommit": "fcf722c07582d8a4496f8dce48d86c302969b209",
+   "bronstatus": "schoon"
+  },
+  "node-red": {
+   "image_id": "sha256:2ccd38b4066648bd5e17430c50a2f8102c566a82fd4f2fc5c342e61664d6896f",
+   "broncommit": ""
+  },
+  "onedrive": {
+   "image_id": "sha256:bc49ce3fc5863bd3ba8a63e5d3a122d8f195f8acb5306650ba630a2948ff57fc",
+   "broncommit": "34eb5c927d22358f71e29513fb16c540d3a67ffd",
+   "bronstatus": "schoon"
+  },
+  "prowlarr-sim": {
+   "image_id": "sha256:d3d5bde5bc8c5855fe763a032c26475d8a6e7a02c4f77ceb6f9f454473d2c62d",
+   "broncommit": "a10b920874724dfbbb11b4ab85720d50d17649b1",
+   "bronstatus": "schoon"
+  },
+  "qbittorrent-publiek": {
+   "image_id": "sha256:d3d5bde5bc8c5855fe763a032c26475d8a6e7a02c4f77ceb6f9f454473d2c62d",
+   "broncommit": "a10b920874724dfbbb11b4ab85720d50d17649b1",
+   "bronstatus": "schoon"
+  },
+  "qbittorrent-sim": {
+   "image_id": "sha256:d3d5bde5bc8c5855fe763a032c26475d8a6e7a02c4f77ceb6f9f454473d2c62d",
+   "broncommit": "a10b920874724dfbbb11b4ab85720d50d17649b1",
+   "bronstatus": "schoon"
+  },
+  "sabnzbd-sim": {
+   "image_id": "sha256:d3d5bde5bc8c5855fe763a032c26475d8a6e7a02c4f77ceb6f9f454473d2c62d",
+   "broncommit": "a10b920874724dfbbb11b4ab85720d50d17649b1",
+   "bronstatus": "schoon"
+  },
+  "schema-nieuw": {
+   "image_id": "sha256:fe5e553151c983cd235b6e18194f7052b6d7aa1c47f6cd766e2570e0ccd73e6d",
+   "broncommit": "34eb5c927d22358f71e29513fb16c540d3a67ffd",
+   "bronstatus": "gewijzigd"
+  },
+  "schema-release": {
+   "image_id": "sha256:210a3d1a2059e0ff92979f5612e0f0b82ef512afdceeb84b6871e98d1db045ca",
+   "broncommit": "ac213b8c0fd359986660dc35fcd96cb598c0c56f"
+  },
+  "truenas": {
+   "image_id": "sha256:380a72c052f77d6cf18b2a7b745f7496122863f442149a7dbf72461ca8ec2f75",
+   "broncommit": "34eb5c927d22358f71e29513fb16c540d3a67ffd",
+   "bronstatus": "gewijzigd"
+  },
+  "truenas-twee": {
+   "image_id": "sha256:380a72c052f77d6cf18b2a7b745f7496122863f442149a7dbf72461ca8ec2f75",
+   "broncommit": "34eb5c927d22358f71e29513fb16c540d3a67ffd",
+   "bronstatus": "gewijzigd"
+  },
+  "upstream-git": {
+   "image_id": "sha256:8abdc20e3674a8ab159f3153be205710eac88f3d6d49fd99f85e34e4e82ca5a0",
+   "broncommit": "34eb5c927d22358f71e29513fb16c540d3a67ffd",
+   "bronstatus": "gewijzigd"
+  },
+  "uptime-kuma": {
+   "image_id": "sha256:e88415a90dd2f7efecdbc18de0490aff292764a3ac471531bf1d0481725591bd",
+   "broncommit": ""
+  },
+  "zoeken": {
+   "image_id": "sha256:ef656f6ca4cba3d09561d0e99503cf2997caf4675ebbcb6ecd6dffaaf4d56541",
+   "broncommit": "a5b64419c6e320f947ec18717ee5bfdf327fdd02",
+   "bronstatus": "gewijzigd"
+  }
+ },
+ "scenarios": {
+  "EX01": {
+   "bestand": "e2e/integral/scenarios/EX01_mediaguard_offline.py",
+   "eigenaar": "MediaGuard, MSO en Hub",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX01/proef.json",
+   "uitkomst": "Sim-mislukt",
+   "pytest_exitcode": 1,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "mediaguard",
+    "mso",
+    "truenas"
+   ],
+   "reden": "Ketenbevinding, eigenaar jelly-leon-platform (e2e/integral/media.py): MediaGuard gebruikt sinds release 1.4.5 PostgreSQL; de proefhelper leest nog de SQLite-database /config/core/mediaguard.db en de Compose-opdracht faalt. Herstelketen nodig vóór een herhaling."
+  },
+  "EX02": {
+   "bestand": "e2e/integral/scenarios/EX02_mso_offline.py",
+   "eigenaar": "MediaGuard en MSO",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX02/proef.json",
+   "uitkomst": "Sim-mislukt",
+   "pytest_exitcode": 1,
+   "images": [
+    "arr-sim",
+    "executor",
+    "hub",
+    "lifecycle",
+    "mediaguard",
+    "mso",
+    "sabnzbd-sim",
+    "truenas"
+   ],
+   "reden": "Ketenbevinding, eigenaar jelly-leon-platform (e2e/integral/media.py): MediaGuard gebruikt sinds release 1.4.5 PostgreSQL; de proefhelper leest nog de SQLite-database /config/core/mediaguard.db en de Compose-opdracht faalt. Herstelketen nodig vóór een herhaling."
+  },
+  "EX03": {
+   "bestand": "e2e/integral/scenarios/EX03_seerr_serie.py",
+   "eigenaar": "media-guard-ultimate",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX03/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "arr-inhoud",
+    "executor",
+    "hub",
+    "inhoud-fixture",
+    "kijkserver-inhoud",
+    "lifecycle",
+    "mg-inhoud",
+    "truenas"
+   ]
+  },
+  "EX04": {
+   "bestand": "e2e/integral/scenarios/EX04_seerr_anime.py",
+   "eigenaar": "media-guard-ultimate",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX04/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "arr-inhoud",
+    "executor",
+    "hub",
+    "inhoud-fixture",
+    "kijkserver-inhoud",
+    "lifecycle",
+    "mg-inhoud",
+    "truenas"
+   ]
+  },
+  "EX05": {
+   "bestand": "e2e/integral/scenarios/EX05_quarantaine.py",
+   "eigenaar": "media-guard-ultimate",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX05/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "arr-inhoud",
+    "executor",
+    "hub",
+    "inhoud-fixture",
+    "kijkserver-inhoud",
+    "lifecycle",
+    "mg-inhoud",
+    "mg-inhoud-herstel",
+    "truenas"
+   ]
+  },
+  "EX06": {
+   "bestand": "e2e/integral/scenarios/EX06_noodstop.py",
+   "eigenaar": "MediaGuard, Hub en MSO",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX06/proef.json",
+   "uitkomst": "Sim-mislukt",
+   "pytest_exitcode": 1,
+   "images": [
+    "arr-sim",
+    "executor",
+    "hub",
+    "lifecycle",
+    "mediaguard",
+    "mso",
+    "sabnzbd-sim",
+    "truenas"
+   ],
+   "reden": "Ketenbevinding, eigenaar jelly-leon-platform (e2e/integral/media.py): MediaGuard gebruikt sinds release 1.4.5 PostgreSQL; de proefhelper leest nog de SQLite-database /config/core/mediaguard.db en de Compose-opdracht faalt. Herstelketen nodig vóór een herhaling."
+  },
+  "EX07": {
+   "bestand": "e2e/integral/scenarios/EX07_encoder_stil.py",
+   "eigenaar": "MediaGuard en Hub",
+   "soort": "Sim+",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX07/proef.json",
+   "uitkomst": "Sim-mislukt",
+   "pytest_exitcode": 1,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "mediaguard",
+    "truenas"
+   ],
+   "blokkade": "NIET GEVALIDEERD (hardware)",
+   "reden": "Ketenbevinding, eigenaar jelly-leon-platform (e2e/integral/media.py): MediaGuard gebruikt sinds release 1.4.5 PostgreSQL; de proefhelper leest nog de SQLite-database /config/core/mediaguard.db en de Compose-opdracht faalt. Herstelketen nodig vóór een herhaling."
+  },
+  "EX08": {
+   "bestand": "e2e/integral/scenarios/EX08_gpu_lane.py",
+   "eigenaar": "Jelly Leon en MediaGuard",
+   "soort": "Echt",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX08/proef.json",
+   "uitkomst": "overgeslagen",
+   "pytest_exitcode": null,
+   "images": [],
+   "blokkade": "NIET GEVALIDEERD (hardware)",
+   "reden": "Vraagt de Intel Arc A310 in de NAS; alleen op de NAS uit te voeren (N-P6-09)."
+  },
+  "EX09": {
+   "bestand": "e2e/integral/scenarios/EX09_kwaliteitsmeting.py",
+   "eigenaar": "media-guard-ultimate",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX09/proef.json",
+   "uitkomst": "Sim-mislukt",
+   "pytest_exitcode": 1,
+   "images": [
+    "executor",
+    "hub",
+    "inhoud-fixture",
+    "kijkserver-inhoud",
+    "lifecycle",
+    "mg-inhoud",
+    "mg-kwaliteitsmeting",
+    "truenas"
+   ],
+   "reden": "Ketenbevinding, eigenaar MediaGuard of de proeffixture (nog vast te stellen): de job met de VMAF-foutinjectie eindigt als overgeslagen/GeenBesparing in plaats van mislukt/QualityUnmeasured; er is niets uitgevoerd."
+  },
+  "EX10": {
+   "bestand": "e2e/integral/scenarios/EX10_echte_clients.py",
+   "eigenaar": "Jelly Leon-clients",
+   "soort": "Echt",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX10/proef.json",
+   "uitkomst": "overgeslagen",
+   "pytest_exitcode": null,
+   "images": [],
+   "blokkade": "NIET GEVALIDEERD (hardware)",
+   "reden": "Vraagt echte tv's, telefoons en tablets in het thuisnetwerk (N-P6-09)."
+  },
+  "EX11": {
+   "bestand": "e2e/integral/scenarios/EX11_pool_gedegradeerd.py",
+   "eigenaar": "jelly-leon-platform",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX11/proef.json",
+   "uitkomst": "Sim-mislukt",
+   "pytest_exitcode": 1,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "onedrive",
+    "truenas"
+   ],
+   "reden": "Ketenbevinding, eigenaar jelly-leon-platform (e2e/integral/scenarios/opslag.py): sinds Hub-commit 0f0dad1 eist de back-upgate de meting emby_exportarchief (leesbewijs van de bevestigde overnamebron); de opslagfixture levert die niet, dus de gate r2_r3_acties gaat niet open (tijdslimiet)."
+  },
+  "EX12": {
+   "bestand": "e2e/integral/scenarios/EX12_backup_verouderd.py",
+   "eigenaar": "jelly-leon-platform",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX12/proef.json",
+   "uitkomst": "Sim-mislukt",
+   "pytest_exitcode": 1,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "onedrive",
+    "truenas"
+   ],
+   "reden": "Ketenbevinding, eigenaar jelly-leon-platform (e2e/integral/scenarios/opslag.py): sinds Hub-commit 0f0dad1 eist de back-upgate de meting emby_exportarchief (leesbewijs van de bevestigde overnamebron); de opslagfixture levert die niet, dus de gate r2_r3_acties gaat niet open (tijdslimiet)."
+  },
+  "EX13": {
+   "bestand": "e2e/integral/scenarios/EX13_onedrive.py",
+   "eigenaar": "Back-up en Hub",
+   "soort": "Echt",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX13/proef.json",
+   "uitkomst": "overgeslagen",
+   "pytest_exitcode": null,
+   "images": [],
+   "blokkade": "NIET GEVALIDEERD (account)",
+   "reden": "Vraagt een echt OneDrive-account met testmap (N-P6-02)."
+  },
+  "EX14": {
+   "bestand": "e2e/integral/scenarios/EX14_snapshot_naar_zandbak.py",
+   "eigenaar": "jelly-leon-platform",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX14/proef.json",
+   "uitkomst": "Sim-mislukt",
+   "pytest_exitcode": 1,
+   "images": [
+    "arr-inhoud",
+    "emby-opslag",
+    "executor",
+    "hub",
+    "lifecycle",
+    "mg-inhoud",
+    "onedrive",
+    "truenas"
+   ],
+   "reden": "Ketenbevinding, eigenaar jelly-leon-platform (e2e/integral/scenarios/opslag.py): sinds Hub-commit 0f0dad1 eist de back-upgate de meting emby_exportarchief (leesbewijs van de bevestigde overnamebron); de opslagfixture levert die niet, dus de gate r2_r3_acties gaat niet open (tijdslimiet)."
+  },
+  "EX15": {
+   "bestand": "e2e/integral/scenarios/EX15_schema_terugzetten.py",
+   "eigenaar": "jelly-leon-platform",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX15/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "arr-inhoud",
+    "emby-opslag",
+    "executor",
+    "hub",
+    "lifecycle",
+    "mg-inhoud",
+    "schema-nieuw",
+    "schema-release",
+    "truenas"
+   ],
+   "metingen": {
+    "verschillende_images": 2,
+    "revisie_voor": 3,
+    "proefrevisie_na": 5,
+    "tag_alleen_geweigerd": true,
+    "revisie_na_herstel": 3,
+    "proefrij_behouden": true,
+    "gemigreerde_database_bewaard": true,
+    "archief_sha256_gecontroleerd": true,
+    "mediacontroles": 7,
+    "taak_vervolgd": true
+   }
+  },
+  "EX16": {
+   "bestand": "e2e/integral/scenarios/EX16_sleutel_ingetrokken.py",
+   "eigenaar": "jelly-leon-platform",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX16/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "truenas"
+   ],
+   "blokkade": "NIET GEVALIDEERD (echte NAS)",
+   "metingen": {
+    "aanmeldpogingen_hub": 2,
+    "verouderd": true,
+    "schrijfacties": 0
+   }
+  },
+  "EX17": {
+   "bestand": "e2e/integral/scenarios/EX17_logregel.py",
+   "eigenaar": "jelly-leon-platform",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX17/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "truenas"
+   ],
+   "blokkade": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (account)",
+   "metingen": {
+    "gecorreleerde_logregels": 1,
+    "uitvoerbaar": false,
+    "schrijfacties": 0
+   }
+  },
+  "EX18": {
+   "bestand": "e2e/integral/scenarios/EX18_risicoklasse.py",
+   "eigenaar": "jelly-leon-platform",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX18/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "truenas"
+   ],
+   "blokkade": "NIET GEVALIDEERD (echte NAS)",
+   "metingen": {
+    "oordeel_http": 403,
+    "r3": true,
+    "goedkeuring_nodig": true,
+    "uitvoering_http": 409,
+    "schrijfacties": 0
+   }
+  },
+  "EX19": {
+   "bestand": "e2e/integral/scenarios/EX19_digestdrift.py",
+   "eigenaar": "jelly-leon-platform",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX19/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "truenas"
+   ],
+   "blokkade": "NIET GEVALIDEERD (echte NAS)",
+   "metingen": {
+    "geweigerde_drift_http": 409,
+    "verschillen": 2,
+    "mutaties_bij_drift": 0,
+    "mutaties_bij_stabiele_digest": 1
+   }
+  },
+  "EX20": {
+   "bestand": "e2e/integral/scenarios/EX20_eenmalig_akkoord.py",
+   "eigenaar": "jelly-leon-platform",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX20/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "truenas"
+   ],
+   "blokkade": "NIET GEVALIDEERD (echte NAS)",
+   "metingen": {
+    "afleveringen_eerste_akkoord": 2,
+    "mutaties_eerste_akkoord": 1,
+    "nieuw_uitvoerverzoek_geweigerd_http": 409,
+    "onafhankelijke_akkoorden": 2,
+    "mutaties_totaal": 2
+   }
+  },
+  "EX21": {
+   "bestand": "e2e/integral/scenarios/EX21_ai_uit.py",
+   "eigenaar": "jelly-leon-platform",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX21/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "truenas"
+   ],
+   "blokkade": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (account)",
+   "metingen": {
+    "controle": 1,
+    "netwerk": 0,
+    "hulpprocessen": 0,
+    "zelfde_supervisorrunner": true,
+    "actuele_poolmetingen": 1,
+    "poolblokkades": 1
+   }
+  },
+  "EX22": {
+   "bestand": "e2e/integral/scenarios/EX22_hub_offline.py",
+   "eigenaar": "Uptime Kuma en Gotify",
+   "soort": "Sim+",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX22/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "gotify-sim",
+    "hub",
+    "lifecycle",
+    "truenas",
+    "uptime-kuma"
+   ],
+   "blokkade": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (hardware)",
+   "metingen": {
+    "uitvalmeldingen_vooraf_rechtstreeks": 1,
+    "uitvalmeldingen_vooraf_via_hub": 1,
+    "hub_gestopt_tijdens_uitval": true,
+    "monitor_tijdens_uitval": 0,
+    "uitvalmeldingen_rechtstreeks": 1,
+    "uitvalmeldingen_via_hub": 0,
+    "monitor_voor_tijdens_na": [
+     1,
+     0,
+     1
+    ],
+    "kanaaltest_via_hub_mislukt": true,
+    "kanaaltest_via_hub_zonder_antwoord": true,
+    "schrijfacties": 0
+   }
+  },
+  "EX23": {
+   "bestand": "e2e/integral/scenarios/EX23_externe_host.py",
+   "eigenaar": "Hub en monitoring",
+   "soort": "Echt",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX23/proef.json",
+   "uitkomst": "overgeslagen",
+   "pytest_exitcode": null,
+   "images": [],
+   "blokkade": "NIET GEVALIDEERD (echte NAS)",
+   "reden": "Vraagt een externe host buiten het thuisnetwerk en de echte NAS (N-P6-04)."
+  },
+  "EX24": {
+   "bestand": "e2e/integral/scenarios/EX24_gree_offline.py",
+   "eigenaar": "my_house",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX24/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "my-house",
+    "truenas"
+   ]
+  },
+  "EX25": {
+   "bestand": "e2e/integral/scenarios/EX25_gedeelde_buitenunit.py",
+   "eigenaar": "my_house",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX25/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "my-house",
+    "truenas"
+   ]
+  },
+  "EX26": {
+   "bestand": "e2e/integral/scenarios/EX26_afstandsbediening.py",
+   "eigenaar": "my_house",
+   "soort": "Sim+",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX26/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "my-house",
+    "truenas"
+   ],
+   "blokkade": "NIET GEVALIDEERD (hardware)"
+  },
+  "EX27": {
+   "bestand": "e2e/integral/scenarios/EX27_boiler.py",
+   "eigenaar": "my_house",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX27/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "huis-browser",
+    "lifecycle",
+    "my-house",
+    "truenas"
+   ]
+  },
+  "EX28": {
+   "bestand": "e2e/integral/scenarios/EX28_p1_meterreset.py",
+   "eigenaar": "home-control-hub",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX28/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "home-control-hub",
+    "hub",
+    "lifecycle",
+    "my-house",
+    "truenas"
+   ]
+  },
+  "EX29": {
+   "bestand": "e2e/integral/scenarios/EX29_zigbee_stil.py",
+   "eigenaar": "my_house",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX29/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "my-house",
+    "truenas"
+   ]
+  },
+  "EX30": {
+   "bestand": "e2e/integral/scenarios/EX30_gree_firmware.py",
+   "eigenaar": "my_house",
+   "soort": "Sim+",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX30/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "my-house",
+    "truenas"
+   ],
+   "blokkade": "NIET GEVALIDEERD (hardware)"
+  },
+  "EX31": {
+   "bestand": "e2e/integral/scenarios/EX31_router_dns.py",
+   "eigenaar": "AdGuard Home en router",
+   "soort": "Echt",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX31/proef.json",
+   "uitkomst": "overgeslagen",
+   "pytest_exitcode": null,
+   "images": [],
+   "blokkade": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (hardware)",
+   "reden": "Vraagt de echte router en een apparaat in het thuisnetwerk; proef en terugzetten in I12-12-03 en I12-12-05 (N-P6-07)."
+  },
+  "EX32": {
+   "bestand": "e2e/integral/scenarios/EX32_adguard_dns.py",
+   "eigenaar": "AdGuard Home",
+   "soort": "Sim+",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX32/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "adguard",
+    "adguard-reserve",
+    "executor",
+    "hub",
+    "lifecycle",
+    "truenas"
+   ],
+   "blokkade": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (hardware)",
+   "metingen": {
+    "eerste_resolver": true,
+    "terugval_antwoord": true,
+    "zonder_resolvers_leeg": true
+   }
+  },
+  "EX33": {
+   "bestand": "e2e/integral/scenarios/EX33_iot_apparaat.py",
+   "eigenaar": "NetAlertX en Home Control Hub",
+   "soort": "Sim+",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX33/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "home-control-hub",
+    "hub",
+    "lifecycle",
+    "truenas"
+   ],
+   "blokkade": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (hardware)",
+   "metingen": {
+    "apparaten": 1,
+    "classificatie_onbekend": true,
+    "malwarebevindingen": 0,
+    "bevindingen": 0,
+    "netalertx_routes": 1
+   }
+  },
+  "EX34": {
+   "bestand": "e2e/integral/scenarios/EX34_toegang_intrekken.py",
+   "eigenaar": "Tailscale en Cloudflared",
+   "soort": "Echt",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX34/proef.json",
+   "uitkomst": "overgeslagen",
+   "pytest_exitcode": null,
+   "images": [],
+   "blokkade": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (account)",
+   "reden": "Vraagt de echte NAS en afzonderlijke testtoegang van T-22 (I21-21-04 en I21-21-06, N-P6-07)."
+  },
+  "EX35": {
+   "bestand": "e2e/integral/scenarios/EX35_telefoon.py",
+   "eigenaar": "Jelly Leon-clients en meldingen",
+   "soort": "Echt",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX35/proef.json",
+   "uitkomst": "overgeslagen",
+   "pytest_exitcode": null,
+   "images": [],
+   "blokkade": "NIET GEVALIDEERD (hardware)",
+   "reden": "Vraagt een echte telefoon met de app en meldingen (N-P6-09)."
+  },
+  "EX36": {
+   "bestand": "e2e/integral/scenarios/EX36_kind_acl.py",
+   "eigenaar": "Zoeken en Jelly Leon",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX36/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "jelly-leon",
+    "lifecycle",
+    "truenas",
+    "zoeken"
+   ],
+   "metingen": {
+    "kind_jl_lijst": 1,
+    "kind_jl_hints": 1,
+    "beheer_jl_hints": 2,
+    "kind_direct_http": 404,
+    "kind_gedeeld_totaal": 1,
+    "kijker_gedeeld_totaal": 2,
+    "kind_titel_totaal": 0,
+    "kind_scene_totaal": 0,
+    "kijker_scene_treffers": 1
+   }
+  },
+  "EX37": {
+   "bestand": "e2e/integral/scenarios/EX37_anime_nummering.py",
+   "eigenaar": "media-guard-ultimate",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX37/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "arr-inhoud",
+    "executor",
+    "hub",
+    "inhoud-fixture",
+    "kijkserver-inhoud",
+    "lifecycle",
+    "mg-inhoud",
+    "truenas"
+   ]
+  },
+  "EX38": {
+   "bestand": "e2e/integral/scenarios/EX38_dvr_overlap.py",
+   "eigenaar": "Jelly Leon",
+   "soort": "Sim+",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX38/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "jelly-leon",
+    "lifecycle",
+    "truenas"
+   ],
+   "blokkade": "NIET GEVALIDEERD (hardware)",
+   "metingen": {
+    "conflicten_vooraf": 1,
+    "plannen_overlap_http": 409,
+    "aansluitend_conflicten": 0,
+    "gepland": 2
+   }
+  },
+  "EX39": {
+   "bestand": "e2e/integral/scenarios/EX39_sab_categorie.py",
+   "eigenaar": "media-source-optimizer",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX39/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "mg-categorie-sim",
+    "mso",
+    "sabnzbd-sim",
+    "truenas"
+   ]
+  },
+  "EX40": {
+   "bestand": "e2e/integral/scenarios/EX40_provideruitval.py",
+   "eigenaar": "media-source-optimizer",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX40/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "mso",
+    "sabnzbd-sim",
+    "truenas"
+   ]
+  },
+  "EX41": {
+   "bestand": "e2e/integral/scenarios/EX41_private_torrent.py",
+   "eigenaar": "media-source-optimizer",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX41/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "mso",
+    "qbittorrent-publiek",
+    "qbittorrent-sim",
+    "truenas"
+   ]
+  },
+  "EX42": {
+   "bestand": "e2e/integral/scenarios/EX42_prowlarr_lus.py",
+   "eigenaar": "media-source-optimizer",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX42/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "mso",
+    "prowlarr-sim",
+    "truenas"
+   ]
+  },
+  "EX43": {
+   "bestand": "e2e/integral/scenarios/EX43_immich_privacy.py",
+   "eigenaar": "Zoeken en Hub",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX43/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "truenas",
+    "zoeken"
+   ],
+   "metingen": {
+    "kijker_prive_totaal": 0,
+    "kijker_gedeeld_treffers": 1,
+    "eigenaar_prive_treffers": 2,
+    "miniatuur_http": 501,
+    "immich_routes": 4
+   }
+  },
+  "EX44": {
+   "bestand": "e2e/integral/scenarios/EX44_bron_intrekken.py",
+   "eigenaar": "Zoeken en Hub",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX44/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "truenas",
+    "zoeken"
+   ],
+   "metingen": {
+    "documenten_voor": 2,
+    "chunks_voor": 2,
+    "embeddings_voor": 0,
+    "treffers_voor": 2,
+    "documenten_na": 0,
+    "chunks_na": 0,
+    "treffers_na": 0,
+    "herindexeren_http": 409,
+    "originelen": 2
+   }
+  },
+  "EX45": {
+   "bestand": "e2e/integral/scenarios/EX45_flowprivilege.py",
+   "eigenaar": "Node-RED en Hub",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX45/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "home-control-hub",
+    "hub",
+    "lifecycle",
+    "node-red",
+    "truenas"
+   ],
+   "metingen": {
+    "beleidsweigeringen": 1,
+    "auditregels_zelfde_flow_en_spoor": 1,
+    "uitvoering_http": 409,
+    "schrijfacties": 0,
+    "bron_http": 403,
+    "bron_audit": 1,
+    "bron_weigeringsmeldingen": 1,
+    "bron_actieverzoeken": 0
+   }
+  },
+  "EX46": {
+   "bestand": "e2e/integral/scenarios/EX46_dubbel_flowevent.py",
+   "eigenaar": "Node-RED en Hub",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX46/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "gotify-sim",
+    "hub",
+    "lifecycle",
+    "node-red",
+    "truenas"
+   ],
+   "metingen": {
+    "herlevering": {
+     "leveringen": 5,
+     "unieke_events": 1,
+     "duplicaten": 4,
+     "voorstellen": 1,
+     "uitgevoerde_acties": 1,
+     "ontvangen_meldingen": 1
+    },
+    "afzonderlijk": {
+     "leveringen": 5,
+     "unieke_events": 5,
+     "duplicaten": 0,
+     "voorstellen": 5,
+     "uitgevoerde_acties": 5,
+     "ontvangen_meldingen": 5
+    },
+    "schrijfacties": 0
+   }
+  },
+  "EX47": {
+   "bestand": "e2e/integral/scenarios/EX47_manifest_geweigerd.py",
+   "eigenaar": "jelly-leon-platform",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX47/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "appstore",
+    "executor",
+    "hub",
+    "lifecycle",
+    "truenas"
+   ],
+   "metingen": {
+    "verboden_privileges": true,
+    "verboden_hostpad": true,
+    "geldige_preview": true,
+    "app_create": 0
+   }
+  },
+  "EX48": {
+   "bestand": "e2e/integral/scenarios/EX48_upstream_onverenigbaar.py",
+   "eigenaar": "jelly-leon-platform",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX48/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "truenas",
+    "upstream-git"
+   ],
+   "metingen": {
+    "fork_broncommit": "d85a8df40be2647e143eb234a3dceb0af1967e0a",
+    "conflict_exit": 2,
+    "refs_behouden": true,
+    "bundels_na_conflict": 0,
+    "schrijfacties": 0,
+    "refs_in_compatibele_bundel": 2
+   }
+  },
+  "EX49": {
+   "bestand": "e2e/integral/scenarios/EX49_onzekere_spraak.py",
+   "eigenaar": "Spraak en Hub",
+   "soort": "Sim",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX49/proef.json",
+   "uitkomst": "Sim-mislukt",
+   "pytest_exitcode": 1,
+   "images": [
+    "executor",
+    "hub",
+    "lifecycle",
+    "truenas",
+    "zoeken"
+   ],
+   "reden": "Twee ketenbevindingen tussen zoeken-en-persoonlijke-ai en de Hub (ai-server-manager): (1) zoeken geeft bij ontbrekende toestemming code forbidden met details.reason toestemming_ontbreekt, de Hub kijkt alleen naar code en toont de rolmelding; (2) zoeken stuurt het gebruikers-JWT van de Hub (audience zoeken) terug naar de Hub, die alleen een sessie of dienst-token aanvaardt, dus de noodstopstand is niet te lezen en een zeker commando wordt geen voorstel (veilig: er is niets uitgevoerd). Het onzekere transcript gaf wel de bevestigingsvraag en geen actie.",
+   "metingen": {
+    "spraak_zonder_toestemming_http": 403,
+    "spraak_zonder_toestemming_code": "forbidden",
+    "spraak_met_toestemming_501": true,
+    "onzeker_beslissing_bevestigen": true,
+    "acties_na_onzeker": 0,
+    "zeker_commando_beslissing": "capability_unavailable",
+    "acties_na_zeker_commando": 0,
+    "kijker_geweigerd": true,
+    "kind_spraak_http": 403
+   }
+  },
+  "EX50": {
+   "bestand": "e2e/integral/scenarios/EX50_verhuisroute.py",
+   "eigenaar": "jelly-leon-platform",
+   "soort": "Sim+",
+   "datum": "2026-12-10",
+   "run": "20261210t143511z-a826c0dd56",
+   "bewijs": "e2e/integral/evidence/20261210t143511z-a826c0dd56/EX50/proef.json",
+   "uitkomst": "Sim-geslaagd",
+   "pytest_exitcode": 0,
+   "images": [
+    "arr-inhoud",
+    "emby-opslag",
+    "executor",
+    "hub",
+    "lifecycle",
+    "mg-inhoud",
+    "truenas",
+    "truenas-twee"
+   ],
+   "blokkade": "NIET GEVALIDEERD (echte NAS)",
+   "metingen": {
+    "simulatoren": 2,
+    "anoniem_http": 401,
+    "verhuispreview_http": 200,
+    "verwijderpreview_http": 403,
+    "schrijfacties": 0
+   }
+  }
+ }
+}

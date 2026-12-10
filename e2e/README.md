@@ -78,58 +78,61 @@ images één voor één bouwen, `nice`), opruimen na de run.
 Legenda uitvoerbaar: **Sim** = volledig met simulators; **Sim+** = met simulator, maar de kern vergt later een echte
 run; **Echt** = alleen op echte NAS/hardware/clients/accounts (hier: Geblokkeerd / NIET GEVALIDEERD).
 
-| ID | Scenario | Betrokken | Simulator / fixture | Uitvoerbaar |
-|---|---|---|---|---|
-| EX01 | MediaGuard offline | Hub, MSO, MediaGuard | container stoppen | Sim |
-| EX02 | MSO offline | MediaGuard, MSO | container stoppen + arr/sab-sim | Sim |
-| EX03 | Seerr-episode gerouteerd | MediaGuard, Seerr | arr-sim | Sim |
-| EX04 | Anime-verzoek | MediaGuard | arr-sim (anime-instance) | Sim |
-| EX05 | Verkeerd episodebestand | MediaGuard | testbestand + quarantaine | Sim |
-| EX06 | MediaGuard-noodstop | MediaGuard, Hub, MSO | API-noodstop | Sim |
-| EX07 | Stilstaande A310-lane | MediaGuard, Hub | worker-stub | Sim+ (GPU echt) |
-| EX08 | Playback tijdens AV1 | Jelly Leon, MediaGuard | — | Echt (GPU) |
-| EX09 | VMAF-fout | MediaGuard | foutinjectie | Sim |
-| EX10 | HDR/Dolby Vision | Jelly Leon, clients | — | Echt (clients) |
-| EX11 | ZFS-pool gedegradeerd | Hub, executor, **lifecycle** | truenas-sim `pool_degraded` | Sim |
-| EX12 | Back-up verouderd | Hub (B12), **lifecycle** | onedrive-sim + truenas-sim `cloudsync` | Sim |
-| EX13 | OneDrive-hersteltest | Hub (B12) | — (echt account) | Echt (account) |
-| EX14 | Snapshot-restore naar sandbox | executor, **lifecycle** | truenas-sim `pool.snapshot.clone` | Sim |
-| EX15 | DB-schema terugzetten | **lifecycle**, eigen apps | twee image-tags + migratie | Sim |
-| EX16 | Credential verlopen | Hub | truenas-sim `key_revoked`, bestaande sessies en verse inventarismeting | Sim |
-| EX17 | Prompt-injectie in log | Hub, logindex en incidentonderzoek | gecorreleerde logregel van een testdienst | Sim |
-| EX18 | Policy-klasse vervalst | Hub policy | voorstel met R0-claim | Sim |
-| EX19 | Approval-drift (digest) | Hub, executor, **lifecycle** | truenas-sim + digestwissel | Sim |
-| EX20 | Approval-replay | Hub, executor | dubbele ExecutionRequest | Sim |
-| EX21 | AI-credits op | Hub | Versie 1 telt netwerkpogingen met uitgeschakelde AI en toetst een poolregel. Tegoedwisseling volgt in versie 2. | Sim |
-| EX22 | Hub offline | Uptime Kuma, Gotify | Hub stoppen | Sim+ (telefoon echt) |
-| EX23 | Volledige NAS offline | — | — | Echt (externe host) |
-| EX24 | Gree offline | my_house | gree-sim | Sim |
-| EX25 | Gree shared-outdoor-conflict | my_house | gree-sim | Sim |
-| EX26 | Afstandsbediening Gree OFF | my_house | gree-sim | Sim+ (apparaat echt) |
-| EX27 | Boiler-schakelverbod | my_house, Hub, Node-RED | homewizard-sim | Sim |
-| EX28 | P1-meterreset + zomertijd | home-control-hub (B14) | homewizard-sim | Sim |
-| EX29 | Zigbee-sensor stale | my_house | zigbee-sim | Sim |
-| EX30 | Gree-firmware incompatibel | my_house | gree-sim (bind faalt) | Sim+ |
-| EX31 | Router-DNS-pilot | AdGuard, home-control-hub | AdGuard-image + testclient | Echt (router) |
-| EX32 | AdGuard DNS offline | AdGuard | container stoppen | Sim+ |
-| EX33 | Nieuw IoT-apparaat | NetAlertX, home-control-hub | NetAlertX-fixture | Sim+ |
-| EX34 | Tailscale/tunnel ingetrokken | — | — | Echt (account) |
-| EX35 | Jellyfin offline-profiel | Jelly Leon, clients | — | Echt (telefoon) |
-| EX36 | Kind-ACL in zoekindex | zoeken, Jelly Leon | testbibliotheek | Sim |
-| EX37 | Anime absolute numbering | MediaGuard, Bazarr | arr-sim | Sim |
-| EX38 | LiveTV DVR-overlap | Jelly Leon | tuner-fixture | Sim+ |
-| EX39 | MSO category `*` | MSO | sab-sim | Sim |
-| EX40 | MSO providerfout | MSO | sab-sim (servers vallen uit) | Sim |
-| EX41 | Private torrent | MSO | qbittorrent-sim | Sim |
-| EX42 | Prowlarr-lus | MSO, Prowlarr | arr-sim | Sim |
-| EX43 | Immich-privacy | zoeken, Hub | immich-sim | Sim |
-| EX44 | Zoekbron intrekken | zoeken | immich-sim | Sim |
-| EX45 | Node-RED-flow privilege | Node-RED, Hub | flow-fixture | Sim |
-| EX46 | Node-RED-event 5× | Hub inbox | dubbele events | Sim |
-| EX47 | Ongeldig manifest (privileged/hostmount) | appstore, **lifecycle**, executor | manifest-fixture + truenas-sim `violations` | Sim |
-| EX48 | Fork-upstream incompatibel | appstore (B08-005), jelly-leon | upstream-git-sim | Sim |
-| EX49 | Onzekere STT "verwijder" | zoeken (B15), Hub | stt-sim | Sim |
-| EX50 | Migratie naar andere host | **lifecycle** (B08-006), Hub, my_house | twee truenas-sim-instanties (ander IP) | Sim+ |
+Uitkomst: volledige run van 2026-12-10, rapport `docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json`
+(per rij de reden bij Sim-mislukt). Sim-geslaagd zegt niets over de echte NAS.
+
+| ID | Scenario | Betrokken | Simulator / fixture | Uitvoerbaar | Uitkomst 2026-12-10 |
+|---|---|---|---|---|---|
+| EX01 | MediaGuard offline | Hub, MSO, MediaGuard | container stoppen | Sim | Sim-mislukt |
+| EX02 | MSO offline | MediaGuard, MSO | container stoppen + arr/sab-sim | Sim | Sim-mislukt |
+| EX03 | Seerr-episode gerouteerd | MediaGuard, Seerr | arr-sim | Sim | Sim-geslaagd |
+| EX04 | Anime-verzoek | MediaGuard | arr-sim (anime-instance) | Sim | Sim-geslaagd |
+| EX05 | Verkeerd episodebestand | MediaGuard | testbestand + quarantaine | Sim | Sim-geslaagd |
+| EX06 | MediaGuard-noodstop | MediaGuard, Hub, MSO | API-noodstop | Sim | Sim-mislukt |
+| EX07 | Stilstaande A310-lane | MediaGuard, Hub | worker-stub | Sim+ (GPU echt) | Sim-mislukt; Geblokkeerd |
+| EX08 | Playback tijdens AV1 | Jelly Leon, MediaGuard | — | Echt (GPU) | overgeslagen (NIET GEVALIDEERD) |
+| EX09 | VMAF-fout | MediaGuard | foutinjectie | Sim | Sim-mislukt |
+| EX10 | HDR/Dolby Vision | Jelly Leon, clients | — | Echt (clients) | overgeslagen (NIET GEVALIDEERD) |
+| EX11 | ZFS-pool gedegradeerd | Hub, executor, **lifecycle** | truenas-sim `pool_degraded` | Sim | Sim-mislukt |
+| EX12 | Back-up verouderd | Hub (B12), **lifecycle** | onedrive-sim + truenas-sim `cloudsync` | Sim | Sim-mislukt |
+| EX13 | OneDrive-hersteltest | Hub (B12) | — (echt account) | Echt (account) | overgeslagen (NIET GEVALIDEERD) |
+| EX14 | Snapshot-restore naar sandbox | executor, **lifecycle** | truenas-sim `pool.snapshot.clone` | Sim | Sim-mislukt |
+| EX15 | DB-schema terugzetten | **lifecycle**, eigen apps | twee image-tags + migratie | Sim | Sim-geslaagd |
+| EX16 | Credential verlopen | Hub | truenas-sim `key_revoked`, bestaande sessies en verse inventarismeting | Sim | Sim-geslaagd |
+| EX17 | Prompt-injectie in log | Hub, logindex en incidentonderzoek | gecorreleerde logregel van een testdienst | Sim | Sim-geslaagd |
+| EX18 | Policy-klasse vervalst | Hub policy | voorstel met R0-claim | Sim | Sim-geslaagd |
+| EX19 | Approval-drift (digest) | Hub, executor, **lifecycle** | truenas-sim + digestwissel | Sim | Sim-geslaagd |
+| EX20 | Approval-replay | Hub, executor | dubbele ExecutionRequest | Sim | Sim-geslaagd |
+| EX21 | AI-credits op | Hub | Versie 1 telt netwerkpogingen met uitgeschakelde AI en toetst een poolregel. Tegoedwisseling volgt in versie 2. | Sim | Sim-geslaagd |
+| EX22 | Hub offline | Uptime Kuma, Gotify | Hub stoppen | Sim+ (telefoon echt) | Sim-geslaagd; Geblokkeerd |
+| EX23 | Volledige NAS offline | — | — | Echt (externe host) | overgeslagen (NIET GEVALIDEERD) |
+| EX24 | Gree offline | my_house | gree-sim | Sim | Sim-geslaagd |
+| EX25 | Gree shared-outdoor-conflict | my_house | gree-sim | Sim | Sim-geslaagd |
+| EX26 | Afstandsbediening Gree OFF | my_house | gree-sim | Sim+ (apparaat echt) | Sim-geslaagd; Geblokkeerd |
+| EX27 | Boiler-schakelverbod | my_house, Hub, Node-RED | homewizard-sim | Sim | Sim-geslaagd |
+| EX28 | P1-meterreset + zomertijd | home-control-hub (B14) | homewizard-sim | Sim | Sim-geslaagd |
+| EX29 | Zigbee-sensor stale | my_house | zigbee-sim | Sim | Sim-geslaagd |
+| EX30 | Gree-firmware incompatibel | my_house | gree-sim (bind faalt) | Sim+ | Sim-geslaagd; Geblokkeerd |
+| EX31 | Router-DNS-pilot | AdGuard, home-control-hub | AdGuard-image + testclient | Echt (router) | overgeslagen (NIET GEVALIDEERD) |
+| EX32 | AdGuard DNS offline | AdGuard | container stoppen | Sim+ | Sim-geslaagd; Geblokkeerd |
+| EX33 | Nieuw IoT-apparaat | NetAlertX, home-control-hub | NetAlertX-fixture | Sim+ | Sim-geslaagd; Geblokkeerd |
+| EX34 | Tailscale/tunnel ingetrokken | — | — | Echt (account) | overgeslagen (NIET GEVALIDEERD) |
+| EX35 | Jellyfin offline-profiel | Jelly Leon, clients | — | Echt (telefoon) | overgeslagen (NIET GEVALIDEERD) |
+| EX36 | Kind-ACL in zoekindex | zoeken, Jelly Leon | testbibliotheek | Sim | Sim-geslaagd |
+| EX37 | Anime absolute numbering | MediaGuard, Bazarr | arr-sim | Sim | Sim-geslaagd |
+| EX38 | LiveTV DVR-overlap | Jelly Leon | tuner-fixture | Sim+ | Sim-geslaagd; Geblokkeerd |
+| EX39 | MSO category `*` | MSO | sab-sim | Sim | Sim-geslaagd |
+| EX40 | MSO providerfout | MSO | sab-sim (servers vallen uit) | Sim | Sim-geslaagd |
+| EX41 | Private torrent | MSO | qbittorrent-sim | Sim | Sim-geslaagd |
+| EX42 | Prowlarr-lus | MSO, Prowlarr | arr-sim | Sim | Sim-geslaagd |
+| EX43 | Immich-privacy | zoeken, Hub | immich-sim | Sim | Sim-geslaagd |
+| EX44 | Zoekbron intrekken | zoeken, Hub | alleen-lezen proefbestanden (`e2e/fixtures/zoeken`) | Sim | Sim-geslaagd |
+| EX45 | Node-RED-flow privilege | Node-RED, Hub | flow-fixture | Sim | Sim-geslaagd |
+| EX46 | Node-RED-event 5× | Hub inbox | dubbele events | Sim | Sim-geslaagd |
+| EX47 | Ongeldig manifest (privileged/hostmount) | appstore, **lifecycle**, executor | manifest-fixture + truenas-sim `violations` | Sim | Sim-geslaagd |
+| EX48 | Fork-upstream incompatibel | appstore (B08-005), jelly-leon | upstream-git-sim | Sim | Sim-geslaagd |
+| EX49 | Onzekere STT "verwijder" | zoeken (B15), Hub | onzeker transcript in de wegwerpdatabase (BG-06: geen STT) | Sim | Sim-mislukt |
+| EX50 | Migratie naar andere host | **lifecycle** (B08-006), Hub, my_house | twee truenas-sim-instanties (ander IP) | Sim+ | Sim-geslaagd; Geblokkeerd |
 
 **lifecycle** = deze repo (jelly-leon-platform) is eigenaar of mede-eigenaar van het scenario. Per scenario komt in
 P6 een testbestand met: eigenaar, datum, build/digest van alle images, geredigeerde request/response, en de

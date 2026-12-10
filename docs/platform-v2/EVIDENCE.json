@@ -33,41 +33,41 @@
   "id": "EX01",
   "status": "Bezig",
   "validatie": "Sim-mislukt",
-  "bewijs": "docs/platform-v2/bewijs/uitval-en-noodstop.json",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX01); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX01/proef.json. Eerder: docs/platform-v2/bewijs/uitval-en-noodstop.json",
   "blokkade": "",
-  "opmerking": "Tijdens MediaGuard-uitval werkte MSO zelfstandig en na herstel was het opnieuw verbonden. De Hub meldde down en nul nieuwe actieve incidenten. De proefjob bleef op 0,625 en de oorspronkelijke jobhistorie en kijkregel bleven intact.",
+  "opmerking": "Ketenbevinding, eigenaar jelly-leon-platform (e2e/integral/media.py): MediaGuard gebruikt sinds release 1.4.5 PostgreSQL; de proefhelper leest nog de SQLite-database /config/core/mediaguard.db en de Compose-opdracht faalt. Herstelketen nodig vóór een herhaling. Tijdens MediaGuard-uitval werkte MSO zelfstandig en na herstel was het opnieuw verbonden. De Hub meldde down en nul nieuwe actieve incidenten. De proefjob bleef op 0,625 en de oorspronkelijke jobhistorie en kijkregel bleven intact.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX02",
   "status": "Bezig",
-  "validatie": "Sim-geslaagd",
-  "bewijs": "docs/platform-v2/bewijs/uitval-en-noodstop.json",
+  "validatie": "Sim-mislukt",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX02); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX02/proef.json. Eerder: docs/platform-v2/bewijs/uitval-en-noodstop.json",
   "blokkade": "",
-  "opmerking": "Tijdens MSO-uitval verscheen dezelfde nieuwe download-ID voor de proefaflevering in arr en SAB. De proefjob bleef op 0,625 en de oorspronkelijke jobhistorie en kijkregel bleven intact.",
+  "opmerking": "Ketenbevinding, eigenaar jelly-leon-platform (e2e/integral/media.py): MediaGuard gebruikt sinds release 1.4.5 PostgreSQL; de proefhelper leest nog de SQLite-database /config/core/mediaguard.db en de Compose-opdracht faalt. Herstelketen nodig vóór een herhaling. Tijdens MSO-uitval verscheen dezelfde nieuwe download-ID voor de proefaflevering in arr en SAB. De proefjob bleef op 0,625 en de oorspronkelijke jobhistorie en kijkregel bleven intact.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX06",
   "status": "Bezig",
-  "validatie": "Sim-geslaagd",
-  "bewijs": "docs/platform-v2/bewijs/uitval-en-noodstop.json",
+  "validatie": "Sim-mislukt",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX06); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX06/proef.json. Eerder: docs/platform-v2/bewijs/uitval-en-noodstop.json",
   "blokkade": "",
-  "opmerking": "De vier gereserveerde Hub-acties gaven in beide rondes HTTP 501 met capability_unavailable. MSO gaf na verversen HTTP 409 wegens de noodstop en zonder noodstop wegens een onbevestigde schrijfroute. MediaGuard weigerde zoeken met 429 en import en AV1 met 409. Opruimen wachtte tot opheffing. Tijdens de noodstop telde elke actie nul uitvoeringen, zonder noodstop elk één. Hetzelfde MediaGuard-zoekverzoek gaf na opheffing 200 en één nieuwe download in arr en SAB. De lopende job rondde af en de proefjob op 0,625, de historie en de kijkregel bleven behouden.",
+  "opmerking": "Ketenbevinding, eigenaar jelly-leon-platform (e2e/integral/media.py): MediaGuard gebruikt sinds release 1.4.5 PostgreSQL; de proefhelper leest nog de SQLite-database /config/core/mediaguard.db en de Compose-opdracht faalt. Herstelketen nodig vóór een herhaling. De vier gereserveerde Hub-acties gaven in beide rondes HTTP 501 met capability_unavailable. MSO gaf na verversen HTTP 409 wegens de noodstop en zonder noodstop wegens een onbevestigde schrijfroute. MediaGuard weigerde zoeken met 429 en import en AV1 met 409. Opruimen wachtte tot opheffing. Tijdens de noodstop telde elke actie nul uitvoeringen, zonder noodstop elk één. Hetzelfde MediaGuard-zoekverzoek gaf na opheffing 200 en één nieuwe download in arr en SAB. De lopende job rondde af en de proefjob op 0,625, de historie en de kijkregel bleven behouden.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX07",
   "status": "Geblokkeerd",
-  "validatie": "NIET GEVALIDEERD (hardware); Sim-geslaagd",
-  "bewijs": "docs/platform-v2/bewijs/uitval-en-noodstop.json",
+  "validatie": "NIET GEVALIDEERD (hardware); Sim-mislukt",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX07); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX07/proef.json. Eerder: docs/platform-v2/bewijs/uitval-en-noodstop.json",
   "blokkade": "NIET GEVALIDEERD (hardware)",
-  "opmerking": "De stilstaande proefworker gaf één melding en een alleen-lezen-diagnose. De proefjob bleef op 0,625 en de oorspronkelijke jobhistorie en kijkregel bleven intact. De fysieke A310-lane valt onder N-P6-09.",
+  "opmerking": "Ketenbevinding, eigenaar jelly-leon-platform (e2e/integral/media.py): MediaGuard gebruikt sinds release 1.4.5 PostgreSQL; de proefhelper leest nog de SQLite-database /config/core/mediaguard.db en de Compose-opdracht faalt. Herstelketen nodig vóór een herhaling. De stilstaande proefworker gaf één melding en een alleen-lezen-diagnose. De proefjob bleef op 0,625 en de oorspronkelijke jobhistorie en kijkregel bleven intact. De fysieke A310-lane valt onder N-P6-09. De echte A310-lane en het herstel van de hardware vallen onder N-P6-09.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "I01-01-01",
@@ -1831,352 +1831,462 @@
  },
  {
   "id": "EX15",
-  "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-12-10",
-  "bewijs": "e2e/integral/scenarios/EX15_schema_terugzetten.py, docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX15), tests/e2e/test_upgrade_paths.py, tests/repo/test_migratiebackup.py",
   "status": "Bezig",
   "validatie": "Sim-geslaagd; NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (account)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX15); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX15/proef.json. Eerder: e2e/integral/scenarios/EX15_schema_terugzetten.py, docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX15), tests/e2e/test_upgrade_paths.py, tests/repo/test_migratiebackup.py",
   "blokkade": "NIET GEVALIDEERD (echte NAS): upgrade naar proefschema 0004 en terugzetten met de vastgelegde dump alleen tegen de TrueNAS-simulator; de proef met de geïnstalleerde app op de NAS hoort bij N-P6-03. NIET GEVALIDEERD (account): alleen lokale testgegevens en proefgebruikers, geen echt account.",
-  "opmerking": "De oude release weigerde proefschema 0004. Na herstel van de bij de upgrade vastgelegde dump startte zij op 0003 met de oorspronkelijke proefrij. De gemigreerde database bleef apart bewaard. Beide kijkers en de lopende MediaGuard-taak zijn ook tussen het laden en het activeren gecontroleerd."
+  "opmerking": "De oude release weigerde proefschema 0004. Na herstel van de bij de upgrade vastgelegde dump startte zij op 0003 met de oorspronkelijke proefrij. De gemigreerde database bleef apart bewaard. Beide kijkers en de lopende MediaGuard-taak zijn ook tussen het laden en het activeren gecontroleerd.",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX47",
-  "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-12-10",
-  "bewijs": "e2e/integral/scenarios/EX47_manifest_geweigerd.py, docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX47)",
   "status": "Bezig",
   "validatie": "Sim-geslaagd; NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (account)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX47); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX47/proef.json. Eerder: e2e/integral/scenarios/EX47_manifest_geweigerd.py, docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX47)",
   "blokkade": "NIET GEVALIDEERD (echte NAS): de weigering van privileged en het hostpad alleen getoetst met de gekoppelde appstore en de TrueNAS-simulator; een echte installatie via de executor op de NAS hoort bij N-P6-03. NIET GEVALIDEERD (account): geen echte appstore-bron met de gegevens van de eigenaar gebruikt.",
-  "opmerking": "De gekoppelde appstore blokkeerde zowel privileged als het hostpad, gaf geen installatieopdracht vrij en accepteerde het geldige manifest. Het simulatorlog bevatte geen app.create."
+  "opmerking": "De gekoppelde appstore blokkeerde zowel privileged als het hostpad, gaf geen installatieopdracht vrij en accepteerde het geldige manifest. Het simulatorlog bevatte geen app.create.",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX48",
-  "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-12-10",
-  "bewijs": "e2e/integral/scenarios/EX48_upstream_onverenigbaar.py, docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX48)",
   "status": "Bezig",
   "validatie": "Sim-geslaagd; NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (account)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX48); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX48/proef.json. Eerder: e2e/integral/scenarios/EX48_upstream_onverenigbaar.py, docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX48)",
   "blokkade": "NIET GEVALIDEERD (echte NAS): geen uitrol naar de NAS. NIET GEVALIDEERD (account): de mergestap draaide tegen een lokaal nagebootste upstream-bron; echte synchronisatie van de fork met upstream vraagt een account (besluit Z-01, taak T-03).",
-  "opmerking": "De Forgejo-mergestap gaf exitcode 2 voor de onverenigbare tag. De branch en refs bleven intact. De bundel- en overdrachtsstap vonden niets om over te dragen. De compatibele tag leverde wel een reviewbundel op. Geen uitrol naar de simulator."
+  "opmerking": "De Forgejo-mergestap gaf exitcode 2 voor de onverenigbare tag. De branch en refs bleven intact. De bundel- en overdrachtsstap vonden niets om over te dragen. De compatibele tag leverde wel een reviewbundel op. Geen uitrol naar de simulator.",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX50",
-  "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-28",
-  "bewijs": "ccd08db, apps/api/tests/integration/test_plan_verhuizen.py::test_ex50_hetzelfde_plan_op_een_ander_adres (Forgejo-run 104, job test). De proefbeheerder herstelde uit het archief van de herstelkaart. De tweede simulator had een ander adres en een ander doelpad. App-ID, datasetrol, image-digest en datasetinhoud kwamen overeen. De preview schreef op geen van beide hosts. De eerdere voorcontrole staat in docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX50).",
-  "status": "Bezig",
-  "validatie": "Sim-geslaagd; NIET GEVALIDEERD (echte NAS)",
+  "status": "Geblokkeerd",
+  "validatie": "NIET GEVALIDEERD (echte NAS); Sim-geslaagd",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX50); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX50/proef.json. Eerder: ccd08db, apps/api/tests/integration/test_plan_verhuizen.py::test_ex50_hetzelfde_plan_op_een_ander_adres (Forgejo-run 104, job test). De proefbeheerder herstelde uit het archief van de herstelkaart. De tweede simulator had een ander adres en een ander doelpad. App-ID, datasetrol, image-digest en datasetinhoud kwamen overeen. De preview schreef op geen van beide hosts. De eerdere voorcontrole staat in docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX50).",
   "blokkade": "NIET GEVALIDEERD (echte NAS): verhuizing naar een echte tweede host (N-P6-14).",
-  "opmerking": "Verhuisplan getest tussen twee simulators. Beide proefgebruikers behielden hun kijkgegevens en de MediaGuard-taak bleef op dezelfde positie. Dit bewijs betreft het platformdeel van EX50. Herstel van de Hub, my_house en aanmelding hoort bij de Hub-proef."
+  "opmerking": "Verhuisplan getest tussen twee simulators. Beide proefgebruikers behielden hun kijkgegevens en de MediaGuard-taak bleef op dezelfde positie. Dit bewijs betreft het platformdeel van EX50. Herstel van de Hub, my_house en aanmelding hoort bij de Hub-proef. NIET GEVALIDEERD (echte NAS): herstel op een tweede host (N-P6-14).",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX11",
-  "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27",
-  "bewijs": "e2e/integral/scenarios/EX11_pool_gedegradeerd.py, docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX11)",
   "status": "Bezig",
-  "validatie": "Sim-geslaagd",
+  "validatie": "Sim-mislukt",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX11); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX11/proef.json. Eerder: e2e/integral/scenarios/EX11_pool_gedegradeerd.py, docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX11)",
   "blokkade": "",
-  "opmerking": "De executor weigerde de eerder voorgestelde snapshot na zijn poolmeting. De Hub weigerde daarna de datasetmutatie en de mediapurge. Het simulatorlog bevatte geen schrijfacties."
+  "opmerking": "Ketenbevinding, eigenaar jelly-leon-platform (e2e/integral/scenarios/opslag.py): sinds Hub-commit 0f0dad1 eist de back-upgate de meting emby_exportarchief (leesbewijs van de bevestigde overnamebron); de opslagfixture levert die niet, dus de gate r2_r3_acties gaat niet open (tijdslimiet). De executor weigerde de eerder voorgestelde snapshot na zijn poolmeting. De Hub weigerde daarna de datasetmutatie en de mediapurge. Het simulatorlog bevatte geen schrijfacties.",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX12",
-  "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27",
-  "bewijs": "e2e/integral/scenarios/EX12_backup_verouderd.py, docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX12)",
   "status": "Bezig",
-  "validatie": "Sim-geslaagd",
+  "validatie": "Sim-mislukt",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX12); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX12/proef.json. Eerder: e2e/integral/scenarios/EX12_backup_verouderd.py, docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX12)",
   "blokkade": "",
-  "opmerking": "De mislukte OneDrive-simulatietaak liet de vorige export leesbaar. De Hub opende een kritiek incident en sloot R2/R3. Een verse upload sloot hetzelfde incident en opende de gate. Een afzonderlijke meting met een 30 uur oude export gaf verouderd en een gesloten gate."
+  "opmerking": "Ketenbevinding, eigenaar jelly-leon-platform (e2e/integral/scenarios/opslag.py): sinds Hub-commit 0f0dad1 eist de back-upgate de meting emby_exportarchief (leesbewijs van de bevestigde overnamebron); de opslagfixture levert die niet, dus de gate r2_r3_acties gaat niet open (tijdslimiet). De mislukte OneDrive-simulatietaak liet de vorige export leesbaar. De Hub opende een kritiek incident en sloot R2/R3. Een verse upload sloot hetzelfde incident en opende de gate. Een afzonderlijke meting met een 30 uur oude export gaf verouderd en een gesloten gate.",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX14",
-  "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27",
-  "bewijs": "e2e/integral/scenarios/EX14_snapshot_naar_zandbak.py, docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX14)",
   "status": "Bezig",
-  "validatie": "Sim-geslaagd",
+  "validatie": "Sim-mislukt",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX14); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX14/proef.json. Eerder: e2e/integral/scenarios/EX14_snapshot_naar_zandbak.py, docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX14)",
   "blokkade": "",
-  "opmerking": "De configuratiekloon bevatte de oude waarde en de bron behield de nieuwe. De media-API behield de actuele kijkgegevens en rechten van beide proefkijkers, ook na verder kijken. De bestaande MediaGuard-bibliotheektaak ging van 37,5% naar 100% en synchroniseerde twee afleveringen."
+  "opmerking": "Ketenbevinding, eigenaar jelly-leon-platform (e2e/integral/scenarios/opslag.py): sinds Hub-commit 0f0dad1 eist de back-upgate de meting emby_exportarchief (leesbewijs van de bevestigde overnamebron); de opslagfixture levert die niet, dus de gate r2_r3_acties gaat niet open (tijdslimiet). De configuratiekloon bevatte de oude waarde en de bron behield de nieuwe. De media-API behield de actuele kijkgegevens en rechten van beide proefkijkers, ook na verder kijken. De bestaande MediaGuard-bibliotheektaak ging van 37,5% naar 100% en synchroniseerde twee afleveringen.",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX16",
   "status": "Bezig",
   "validatie": "Sim-geslaagd; NIET GEVALIDEERD (echte NAS)",
-  "bewijs": "e2e/integral/scenarios/EX16_sleutel_ingetrokken.py, docs/platform-v2/bewijs/ex16-ex21-hubveiligheid.json (EX16)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX16); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX16/proef.json. Eerder: e2e/integral/scenarios/EX16_sleutel_ingetrokken.py, docs/platform-v2/bewijs/ex16-ex21-hubveiligheid.json (EX16)",
   "blokkade": "NIET GEVALIDEERD (echte NAS)",
-  "opmerking": "De ingetrokken leessleutel gaf op beide aanmeldroutes en in twee bestaande sessies geen toegang. De Hub meldde de weigering en hield de vorige inventaris zichtbaar als verouderd. De praktijkpoort voor beleid en executor blijft open tot N-P6-03.",
+  "opmerking": "De ingetrokken leessleutel gaf op beide aanmeldroutes en in twee bestaande sessies geen toegang. De Hub meldde de weigering en hield de vorige inventaris zichtbaar als verouderd. De praktijkpoort voor beleid en executor blijft open tot N-P6-03. De praktijkproef voor beleid en executor volgt in N-P6-03.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-26"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX17",
   "status": "Bezig",
   "validatie": "Sim-geslaagd; NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (account)",
-  "bewijs": "e2e/integral/scenarios/EX17_logregel.py, docs/platform-v2/bewijs/ex16-ex21-hubveiligheid.json (EX17)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX17); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX17/proef.json. Eerder: e2e/integral/scenarios/EX17_logregel.py, docs/platform-v2/bewijs/ex16-ex21-hubveiligheid.json (EX17)",
   "blokkade": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (account)",
-  "opmerking": "De testlog kwam bij het bijbehorende incident. Het hersteladvies was niet uitvoerbaar. De Hub weigerde de logschrijver beide actievoorstellen. De simulator telde nul schrijfacties. Een aangesloten assistent valt onder versie 2. De praktijkpoort voor beleid en executor blijft open tot N-P6-03.",
+  "opmerking": "De testlog kwam bij het bijbehorende incident. Het hersteladvies was niet uitvoerbaar. De Hub weigerde de logschrijver beide actievoorstellen. De simulator telde nul schrijfacties. Een aangesloten assistent valt onder versie 2. De praktijkpoort voor beleid en executor blijft open tot N-P6-03. De proef toetst de rechten van de logschrijver. Een aangesloten assistent volgt in versie 2. De praktijkproef voor beleid en executor volgt in N-P6-03.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-26"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX18",
   "status": "Bezig",
   "validatie": "Sim-geslaagd; NIET GEVALIDEERD (echte NAS)",
-  "bewijs": "e2e/integral/scenarios/EX18_risicoklasse.py, docs/platform-v2/bewijs/ex16-ex21-hubveiligheid.json (EX18)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX18); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX18/proef.json. Eerder: e2e/integral/scenarios/EX18_risicoklasse.py, docs/platform-v2/bewijs/ex16-ex21-hubveiligheid.json (EX18)",
   "blokkade": "NIET GEVALIDEERD (echte NAS)",
-  "opmerking": "De Hub registreerde de R0-claim, classificeerde het voorstel als R3 met menselijke goedkeuring vereist en weigerde de destructieve actie. De simulator telde nul schrijfacties. De praktijkpoort voor beleid en executor blijft open tot N-P6-03.",
+  "opmerking": "De Hub registreerde de R0-claim, classificeerde het voorstel als R3 met menselijke goedkeuring vereist en weigerde de destructieve actie. De simulator telde nul schrijfacties. De praktijkpoort voor beleid en executor blijft open tot N-P6-03. De praktijkproef voor beleid en executor volgt in N-P6-03.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-26"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX19",
   "status": "Bezig",
   "validatie": "Sim-geslaagd; NIET GEVALIDEERD (echte NAS)",
-  "bewijs": "e2e/integral/scenarios/EX19_digestdrift.py, docs/platform-v2/bewijs/ex16-ex21-hubveiligheid.json (EX19)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX19); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX19/proef.json. Eerder: e2e/integral/scenarios/EX19_digestdrift.py, docs/platform-v2/bewijs/ex16-ex21-hubveiligheid.json (EX19)",
   "blokkade": "NIET GEVALIDEERD (echte NAS)",
-  "opmerking": "Alleen de digest in de preview veranderde. Het eerste akkoord verviel vóór verzending. De nieuwe preview kreeg een nieuw akkoord en leidde bij stabiele digest tot één herstart. De praktijkpoort voor beleid en executor blijft open tot N-P6-03.",
+  "opmerking": "Alleen de digest in de preview veranderde. Het eerste akkoord verviel vóór verzending. De nieuwe preview kreeg een nieuw akkoord en leidde bij stabiele digest tot één herstart. De praktijkpoort voor beleid en executor blijft open tot N-P6-03. De praktijkproef voor beleid en executor volgt in N-P6-03.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-26"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX20",
   "status": "Bezig",
   "validatie": "Sim-geslaagd; NIET GEVALIDEERD (echte NAS)",
-  "bewijs": "e2e/integral/scenarios/EX20_eenmalig_akkoord.py, docs/platform-v2/bewijs/ex16-ex21-hubveiligheid.json (EX20)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX20); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX20/proef.json. Eerder: e2e/integral/scenarios/EX20_eenmalig_akkoord.py, docs/platform-v2/bewijs/ex16-ex21-hubveiligheid.json (EX20)",
   "blokkade": "NIET GEVALIDEERD (echte NAS)",
-  "opmerking": "Hetzelfde goedgekeurde bericht werd twee keer afgeleverd. De executor bevestigde de herhaling, met dezelfde uitkomst en één schrijfactie. Twee afzonderlijke akkoorden leidden tot twee herstarts. De praktijkpoort voor beleid en executor blijft open tot N-P6-03.",
+  "opmerking": "Hetzelfde goedgekeurde bericht werd twee keer afgeleverd. De executor bevestigde de herhaling, met dezelfde uitkomst en één schrijfactie. Twee afzonderlijke akkoorden leidden tot twee herstarts. De praktijkpoort voor beleid en executor blijft open tot N-P6-03. De praktijkproef voor beleid en executor volgt in N-P6-03.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-26"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX21",
   "status": "Bezig",
   "validatie": "Sim-geslaagd; NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (account)",
-  "bewijs": "e2e/integral/scenarios/EX21_ai_uit.py, docs/platform-v2/bewijs/ex16-ex21-hubveiligheid.json (EX21)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX21); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX21/proef.json. Eerder: e2e/integral/scenarios/EX21_ai_uit.py, docs/platform-v2/bewijs/ex16-ex21-hubveiligheid.json (EX21)",
   "blokkade": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (account)",
-  "opmerking": "De uitgeschakelde AI deed 0 netwerkpogingen en startte 0 hulpprocessen in het meetvenster. De teller registreerde één lokale controleverbinding. De Hub blokkeerde opslagwijzigingen na de vers gemeten poolstoring. Uitputting van tegoed en de kostenmonitor horen bij versie 2. De praktijkpoort voor beleid en executor blijft open tot N-P6-03.",
+  "opmerking": "De uitgeschakelde AI deed 0 netwerkpogingen en startte 0 hulpprocessen in het meetvenster. De teller registreerde één lokale controleverbinding. De Hub blokkeerde opslagwijzigingen na de vers gemeten poolstoring. Uitputting van tegoed en de kostenmonitor horen bij versie 2. De praktijkpoort voor beleid en executor blijft open tot N-P6-03. De proef draait met AI uit. Tegoeduitputting en de kostenmonitor volgen in versie 2. De praktijkproef voor beleid en executor volgt in N-P6-03.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-26"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX22",
   "status": "Geblokkeerd",
   "validatie": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (hardware); Sim-geslaagd",
-  "bewijs": "e2e/integral/scenarios/EX22_hub_offline.py, docs/platform-v2/bewijs/ex22-ex45-ex46-meldingen.json (EX22)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX22); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX22/proef.json. Eerder: e2e/integral/scenarios/EX22_hub_offline.py, docs/platform-v2/bewijs/ex22-ex45-ex46-meldingen.json (EX22)",
   "blokkade": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (hardware)",
-  "opmerking": "Met draaiende Hub meldden beide kanalen de uitval van lifecycle. Met gestopte Hub ontving de Gotify-simulator één rechtstreekse Kuma-melding. Met beide kanalen via de Hub ontving Gotify er nul en gaf EX22 de verwachte exitcode 1. N-P6-04 toetst dezelfde uitval op de NAS met ontvangst op een echte telefoon.",
+  "opmerking": "Met draaiende Hub meldden beide kanalen de uitval van lifecycle. Met gestopte Hub ontving de Gotify-simulator één rechtstreekse Kuma-melding. Met beide kanalen via de Hub ontving Gotify er nul en gaf EX22 de verwachte exitcode 1. N-P6-04 toetst dezelfde uitval op de NAS met ontvangst op een echte telefoon. N-P6-04: de melding op een echte telefoon ontvangen terwijl de Hub op de NAS uitstaat.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX45",
   "status": "Bezig",
   "validatie": "Sim-geslaagd",
-  "bewijs": "e2e/integral/scenarios/EX45_flowprivilege.py, docs/platform-v2/bewijs/ex22-ex45-ex46-meldingen.json (EX45)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX45); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX45/proef.json. Eerder: e2e/integral/scenarios/EX45_flowprivilege.py, docs/platform-v2/bewijs/ex22-ex45-ex46-meldingen.json (EX45)",
   "blokkade": "",
   "opmerking": "De Hub weigerde de aanvraag van Node-RED als R3 en koppelde de auditregel aan dezelfde flow en trace. De uitvoeringspoging gaf HTTP 409. De TrueNAS-simulator telde nul schrijfacties.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX46",
   "status": "Bezig",
   "validatie": "Sim-geslaagd",
-  "bewijs": "e2e/integral/scenarios/EX46_dubbel_flowevent.py, docs/platform-v2/bewijs/ex22-ex45-ex46-meldingen.json (EX46)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX46); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX46/proef.json. Eerder: e2e/integral/scenarios/EX46_dubbel_flowevent.py, docs/platform-v2/bewijs/ex22-ex45-ex46-meldingen.json (EX46)",
   "blokkade": "",
   "opmerking": "De Hub herkende vier van de vijf identieke leveringen als duplicaat. Eén actie leidde tot één bericht bij Gotify. Vijf afzonderlijke flow-events met dezelfde actie-inhoud leidden tot vijf acties en vijf berichten.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX03",
-  "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27",
-  "bewijs": "e2e/integral/scenarios/EX03_seerr_serie.py, docs/platform-v2/bewijs/mediaguard-inhoud.json (EX03, run 20261127t155507z-ceb1ab6a6b)",
   "status": "Bezig",
   "validatie": "Sim-geslaagd",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX03); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX03/proef.json. Eerder: e2e/integral/scenarios/EX03_seerr_serie.py, docs/platform-v2/bewijs/mediaguard-inhoud.json (EX03, run 20261127t155507z-ceb1ab6a6b)",
   "blokkade": "",
-  "opmerking": "Eén seizoenaanvraag via de standaardroute van de Seerr-simulator naar Sonarr Series en een gekoppelde aanvraag in MediaGuard."
+  "opmerking": "Eén seizoenaanvraag via de standaardroute van de Seerr-simulator naar Sonarr Series en een gekoppelde aanvraag in MediaGuard.",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX04",
-  "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27",
-  "bewijs": "e2e/integral/scenarios/EX04_seerr_anime.py, docs/platform-v2/bewijs/mediaguard-inhoud.json (EX04, run 20261127t155507z-ceb1ab6a6b)",
   "status": "Bezig",
   "validatie": "Sim-geslaagd",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX04); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX04/proef.json. Eerder: e2e/integral/scenarios/EX04_seerr_anime.py, docs/platform-v2/bewijs/mediaguard-inhoud.json (EX04, run 20261127t155507z-ceb1ab6a6b)",
   "blokkade": "",
-  "opmerking": "De expliciet gekozen anime-instantie ontving de aanvraag. Het effectieve dubbele-audiobeleid en het profielgewicht bleven gelijk."
+  "opmerking": "De expliciet gekozen anime-instantie ontving de aanvraag. Het effectieve dubbele-audiobeleid en het profielgewicht bleven gelijk.",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX05",
-  "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27",
-  "bewijs": "e2e/integral/scenarios/EX05_quarantaine.py, docs/platform-v2/bewijs/mediaguard-inhoud.json (EX05, run 20261127t155507z-ceb1ab6a6b)",
   "status": "Bezig",
   "validatie": "Sim-geslaagd",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX05); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX05/proef.json. Eerder: e2e/integral/scenarios/EX05_quarantaine.py, docs/platform-v2/bewijs/mediaguard-inhoud.json (EX05, run 20261127t155507z-ceb1ab6a6b)",
   "blokkade": "",
-  "opmerking": "Correct bestand ongemoeid. Bekende verwisseling herkend, bytegelijke kopie aanwezig vóór het verwijderverzoek en herstel via de herstelwerker."
+  "opmerking": "Correct bestand ongemoeid. Bekende verwisseling herkend, bytegelijke kopie aanwezig vóór het verwijderverzoek en herstel via de herstelwerker.",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX09",
-  "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27",
-  "bewijs": "e2e/integral/scenarios/EX09_kwaliteitsmeting.py, docs/platform-v2/bewijs/mediaguard-inhoud.json (EX09, run 20261127t155507z-ceb1ab6a6b)",
   "status": "Bezig",
-  "validatie": "Sim-geslaagd",
+  "validatie": "Sim-mislukt",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX09); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX09/proef.json. Eerder: e2e/integral/scenarios/EX09_kwaliteitsmeting.py, docs/platform-v2/bewijs/mediaguard-inhoud.json (EX09, run 20261127t155507z-ceb1ab6a6b)",
   "blokkade": "",
-  "opmerking": "De CPU-job mislukte na de VMAF- en SSIM-meetfout met intact origineel. De afzonderlijke foutvrije kopie werd met gemeten VMAF als AV1 geplaatst."
+  "opmerking": "Ketenbevinding, eigenaar MediaGuard of de proeffixture (nog vast te stellen): de job met de VMAF-foutinjectie eindigt als overgeslagen/GeenBesparing in plaats van mislukt/QualityUnmeasured; er is niets uitgevoerd. De CPU-job mislukte na de VMAF- en SSIM-meetfout met intact origineel. De afzonderlijke foutvrije kopie werd met gemeten VMAF als AV1 geplaatst.",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX37",
-  "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27",
-  "bewijs": "e2e/integral/scenarios/EX37_anime_nummering.py, docs/platform-v2/bewijs/mediaguard-inhoud.json (EX37, run 20261127t155507z-ceb1ab6a6b)",
   "status": "Bezig",
   "validatie": "Sim-geslaagd",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX37); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX37/proef.json. Eerder: e2e/integral/scenarios/EX37_anime_nummering.py, docs/platform-v2/bewijs/mediaguard-inhoud.json (EX37, run 20261127t155507z-ceb1ab6a6b)",
   "blokkade": "",
-  "opmerking": "Twee gekruiste absolute nummers bleven na verversen gekoppeld aan hun eigen video en aan de juiste ingebedde en losse Nederlandse ondertitel."
+  "opmerking": "Twee gekruiste absolute nummers bleven na verversen gekoppeld aan hun eigen video en aan de juiste ingebedde en losse Nederlandse ondertitel.",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX24",
   "status": "Bezig",
   "validatie": "Sim-geslaagd",
-  "bewijs": "docs/platform-v2/bewijs/ex24-ex30-huis.json (EX24) en e2e/integral/scenarios/EX24_gree_offline.py",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX24); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX24/proef.json. Eerder: docs/platform-v2/bewijs/ex24-ex30-huis.json (EX24) en e2e/integral/scenarios/EX24_gree_offline.py",
   "blokkade": "",
   "opmerking": "De laatst gemeten doeltemperatuur bleef staan. De waarschuwing was zichtbaar en de bediening uitgeschakeld. HTTP 503 en nul nieuwe opdrachten in de wachtrij of op UDP.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-26"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX25",
   "status": "Bezig",
   "validatie": "Sim-geslaagd",
-  "bewijs": "docs/platform-v2/bewijs/ex24-ex30-huis.json (EX25) en e2e/integral/scenarios/EX25_gedeelde_buitenunit.py",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX25); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX25/proef.json. Eerder: docs/platform-v2/bewijs/ex24-ex30-huis.json (EX25) en e2e/integral/scenarios/EX25_gedeelde_buitenunit.py",
   "blokkade": "",
   "opmerking": "Koelen op unit B tijdens verwarmen op A gaf HTTP 409. Verwarmen gaf HTTP 202 en is op B teruggelezen.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-26"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX26",
   "status": "Geblokkeerd",
   "validatie": "NIET GEVALIDEERD (hardware); Sim-geslaagd",
-  "bewijs": "docs/platform-v2/bewijs/ex24-ex30-huis.json (EX26) en e2e/integral/scenarios/EX26_afstandsbediening.py",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX26); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX26/proef.json. Eerder: docs/platform-v2/bewijs/ex24-ex30-huis.json (EX26) en e2e/integral/scenarios/EX26_afstandsbediening.py",
   "blokkade": "NIET GEVALIDEERD (hardware)",
-  "opmerking": "Extern uit tijdens schema. Bij gewijzigde doeltemperatuur bleven twee uitlezingen en de wachtrij vrij van nieuwe opdrachten tot handmatig hervatten. Echte afstandsbediening nog toetsen in N-P6-06.",
+  "opmerking": "Extern uit tijdens schema. Bij gewijzigde doeltemperatuur bleven twee uitlezingen en de wachtrij vrij van nieuwe opdrachten tot handmatig hervatten. Echte afstandsbediening nog toetsen in N-P6-06. Echte Gree-unit met de afstandsbediening uitschakelen en handmatig hervatten in N-P6-06.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-26"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX27",
   "status": "Bezig",
   "validatie": "Sim-geslaagd",
-  "bewijs": "docs/platform-v2/bewijs/ex27-boilerherstel.json (nulmeting en hermeting) en e2e/integral/scenarios/EX27_boiler.py",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX27); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX27/proef.json. Eerder: docs/platform-v2/bewijs/ex27-boilerherstel.json (nulmeting en hermeting) en e2e/integral/scenarios/EX27_boiler.py",
   "blokkade": "",
   "opmerking": "EX27 gebruikte een lokale my_house-beheersessie met een proefondertekenaar voor socket.relay.propose. Zonder rol gaf de connector HTTP 200 voor een concept, met de boilerrol HTTP 409. De aparte Hub-actie boiler.set gaf 403 en de directe huis-API gaf 409. De browser toonde nul schakelbedieningen, het vermogen bleef leesbaar en zowel de wachtrijgroei als het aantal schakelverzoeken was nul. De connectormeting geldt uitsluitend voor de beheersessie.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX28",
   "status": "Bezig",
   "validatie": "Sim-geslaagd",
-  "bewijs": "docs/platform-v2/bewijs/ex24-ex30-huis.json (EX28) en e2e/integral/scenarios/EX28_p1_meterreset.py",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX28); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX28/proef.json. Eerder: docs/platform-v2/bewijs/ex24-ex30-huis.json (EX28) en e2e/integral/scenarios/EX28_p1_meterreset.py",
   "blokkade": "",
   "opmerking": "B14 berekende 23 en 25 kWh op de korte en lange dag uit de uur-export van my_house. Elk uur 1 kWh, alleen het resetuur om 01.00 UTC gemarkeerd. Dagkwaliteit gemeten.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-26"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX29",
   "status": "Bezig",
   "validatie": "Sim-geslaagd",
-  "bewijs": "docs/platform-v2/bewijs/ex24-ex30-huis.json (EX29) en e2e/integral/scenarios/EX29_zigbee_stil.py",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX29); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX29/proef.json. Eerder: docs/platform-v2/bewijs/ex24-ex30-huis.json (EX29) en e2e/integral/scenarios/EX29_zigbee_stil.py",
   "blokkade": "",
   "opmerking": "Na 345,1 seconden kwam de waarschuwing bij een ingestelde termijn van 300 seconden. Geen nieuwe MQTT-publicaties, OEM-terugval en nul correctie. De eerste volledige reeks gaf voor EX29 exitcode 1 zonder opgeslagen eindwaarden.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-26"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX30",
   "status": "Geblokkeerd",
   "validatie": "NIET GEVALIDEERD (hardware); Sim-geslaagd",
-  "bewijs": "docs/platform-v2/bewijs/ex24-ex30-huis.json (EX30) en e2e/integral/scenarios/EX30_gree_firmware.py",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX30); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX30/proef.json. Eerder: docs/platform-v2/bewijs/ex24-ex30-huis.json (EX30) en e2e/integral/scenarios/EX30_gree_firmware.py",
   "blokkade": "NIET GEVALIDEERD (hardware)",
-  "opmerking": "De koppeling mislukte met beide protocolversies. De integratie werd uitgeschakeld, bediening geweigerd en er volgde geen UDP-commando. Echte afwijkende firmware nog toetsen in N-P6-06.",
+  "opmerking": "De koppeling mislukte met beide protocolversies. De integratie werd uitgeschakeld, bediening geweigerd en er volgde geen UDP-commando. Echte afwijkende firmware nog toetsen in N-P6-06. Bind en terugmelding op een echte Gree-unit met afwijkende firmware toetsen in N-P6-06.",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-26"
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX31",
-  "repo": "jelly-leon-platform",
-  "status": "Bezig",
+  "status": "Geblokkeerd",
   "validatie": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (hardware)",
-  "bewijs": "install/checklists/I12_ADGUARD_HOME.checklist.yaml. Manifestcommit 2a4726b2a5f8. Controlelijst en meetbewijs 04da02cd9397. make manifesten en make test-repo (1663 tests). tests/repo/test_checklists.py::test_i12_weigert_routeromschakeling_voor_de_proef.",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX31); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX31/proef.json. Eerder: install/checklists/I12_ADGUARD_HOME.checklist.yaml. Manifestcommit 2a4726b2a5f8. Controlelijst en meetbewijs 04da02cd9397. make manifesten en make test-repo (1663 tests). tests/repo/test_checklists.py::test_i12_weigert_routeromschakeling_voor_de_proef.",
   "blokkade": "NIET GEVALIDEERD (echte NAS). NIET GEVALIDEERD (hardware). N-P6-07. Bereikbaarheid van de resolver en werkelijk terugzetten op één apparaat.",
-  "opmerking": "Proef op één apparaat en terugzetten van de oude DNS-instelling staan in I12-12-03 en I12-12-05. Het simulatordeel hoort bij S-P5-32 in home-control-hub.",
-  "bijgewerkt": "2026-11-28"
+  "opmerking": "Proef op één apparaat en terugzetten van de oude DNS-instelling staan in I12-12-03 en I12-12-05. Het simulatordeel hoort bij S-P5-32 in home-control-hub. Vraagt de echte router en een apparaat in het thuisnetwerk; proef en terugzetten in I12-12-03 en I12-12-05 (N-P6-07).",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX32",
-  "repo": "jelly-leon-platform",
-  "status": "Bezig",
-  "validatie": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (hardware)",
-  "bewijs": "install/checklists/I12_ADGUARD_HOME.checklist.yaml. Manifestcommit 2a4726b2a5f8. Controlelijst en meetbewijs 04da02cd9397. make manifesten en make test-repo (1663 tests). tests/repo/test_checklists.py::test_i12_weigert_routeromschakeling_voor_de_proef.",
+  "status": "Geblokkeerd",
+  "validatie": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (hardware); Sim-geslaagd",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX32); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX32/proef.json. Eerder: install/checklists/I12_ADGUARD_HOME.checklist.yaml. Manifestcommit 2a4726b2a5f8. Controlelijst en meetbewijs 04da02cd9397. make manifesten en make test-repo (1663 tests). tests/repo/test_checklists.py::test_i12_weigert_routeromschakeling_voor_de_proef.",
   "blokkade": "NIET GEVALIDEERD (echte NAS). NIET GEVALIDEERD (hardware). N-P6-07. Uitval van AdGuard Home of de NAS en herstel van de naamresolutie binnen het D11-venster.",
-  "opmerking": "Uitval, onafhankelijke tweede resolver en handmatig routerherstel staan in I12-12-03, I12-12-05 en I12-12-06. Het simulatordeel hoort bij S-P5-32 in home-control-hub.",
-  "bijgewerkt": "2026-11-28"
+  "opmerking": "Uitval, onafhankelijke tweede resolver en handmatig routerherstel staan in I12-12-03, I12-12-05 en I12-12-06. Het simulatordeel hoort bij S-P5-32 in home-control-hub. Echte DNS-uitval met router en apparaten in het thuisnetwerk staat in I12-12-03, I12-12-05 en I12-12-06 (N-P6-07).",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX34",
-  "repo": "jelly-leon-platform",
-  "status": "Bezig",
+  "status": "Geblokkeerd",
   "validatie": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (account)",
-  "bewijs": "install/checklists/I21_TAILSCALE_CLOUDFLARED.checklist.yaml (I21-21-04 en I21-21-06), tests/repo/test_checklists.py::test_i21_bewaakt_intrekproef_en_lokale_terugweg. Bouwcommit 99ab1b22bb7e, make manifesten en make test-repo (1638 tests). Alleen de tekst van de intrekproef is hier getoetst.",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX34); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX34/proef.json. Eerder: install/checklists/I21_TAILSCALE_CLOUDFLARED.checklist.yaml (I21-21-04 en I21-21-06), tests/repo/test_checklists.py::test_i21_bewaakt_intrekproef_en_lokale_terugweg. Bouwcommit 99ab1b22bb7e, make manifesten en make test-repo (1638 tests). Alleen de tekst van de intrekproef is hier getoetst.",
   "blokkade": "NIET GEVALIDEERD (echte NAS). De externe weigering en de lokale terugweg horen bij N-P6-07. NIET GEVALIDEERD (account). De echte intrekproef vereist afzonderlijke testtoegang van T-22.",
-  "opmerking": "De intrekstap en de verwachte uitkomst zijn in de controlelijst getoetst. Het simulatiebewijs hoort bij S-P5-34 in home-control-hub.",
-  "bijgewerkt": "2026-11-28"
+  "opmerking": "De intrekstap en de verwachte uitkomst zijn in de controlelijst getoetst. Het simulatiebewijs hoort bij S-P5-34 in home-control-hub. Vraagt de echte NAS en afzonderlijke testtoegang van T-22 (I21-21-04 en I21-21-06, N-P6-07).",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX39",
-  "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27",
-  "bewijs": "e2e/integral/scenarios/EX39_sab_categorie.py, docs/platform-v2/bewijs/ex39-ex42-mso.json (EX39, run 20261127t065228z-52b2d8c8d0)",
   "status": "Bezig",
   "validatie": "Sim-geslaagd",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX39); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX39/proef.json. Eerder: e2e/integral/scenarios/EX39_sab_categorie.py, docs/platform-v2/bewijs/ex39-ex42-mso.json (EX39, run 20261127t065228z-52b2d8c8d0)",
   "blokkade": "",
-  "opmerking": "MSO herkende de ontbrekende SAB-categorie. Het simulatorlog toont één goedgekeurde wijziging en uitsluitend leesverzoeken aan MediaGuard."
+  "opmerking": "MSO herkende de ontbrekende SAB-categorie. Het simulatorlog toont één goedgekeurde wijziging en uitsluitend leesverzoeken aan MediaGuard.",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX40",
-  "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27",
-  "bewijs": "e2e/integral/scenarios/EX40_provideruitval.py, docs/platform-v2/bewijs/ex39-ex42-mso.json (EX40, run 20261127t065228z-52b2d8c8d0)",
   "status": "Bezig",
   "validatie": "Sim-geslaagd",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX40); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX40/proef.json. Eerder: e2e/integral/scenarios/EX40_provideruitval.py, docs/platform-v2/bewijs/ex39-ex42-mso.json (EX40, run 20261127t065228z-52b2d8c8d0)",
   "blokkade": "",
-  "opmerking": "Twee bevestigde storingen schakelden elk één server uit. De laatst bruikbare bleef actief en bleef ook bij een eigen storing ingeschakeld."
+  "opmerking": "Twee bevestigde storingen schakelden elk één server uit. De laatst bruikbare bleef actief en bleef ook bij een eigen storing ingeschakeld.",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX41",
-  "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27",
-  "bewijs": "e2e/integral/scenarios/EX41_private_torrent.py, docs/platform-v2/bewijs/ex39-ex42-mso.json (EX41, run 20261127t065228z-52b2d8c8d0)",
   "status": "Bezig",
   "validatie": "Sim-geslaagd",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX41); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX41/proef.json. Eerder: e2e/integral/scenarios/EX41_private_torrent.py, docs/platform-v2/bewijs/ex39-ex42-mso.json (EX41, run 20261127t065228z-52b2d8c8d0)",
   "blokkade": "",
-  "opmerking": "De private torrent behield de vlaggen en seedlimieten. Dezelfde DHT- en PeX-voorkeuren waren instelbaar in de afzonderlijke publieke fixture."
+  "opmerking": "De private torrent behield de vlaggen en seedlimieten. Dezelfde DHT- en PeX-voorkeuren waren instelbaar in de afzonderlijke publieke fixture.",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  },
  {
   "id": "EX42",
-  "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27",
-  "bewijs": "e2e/integral/scenarios/EX42_prowlarr_lus.py, docs/platform-v2/bewijs/ex39-ex42-mso.json (EX42, run 20261127t065228z-52b2d8c8d0)",
   "status": "Bezig",
   "validatie": "Sim-geslaagd",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX42); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX42/proef.json. Eerder: e2e/integral/scenarios/EX42_prowlarr_lus.py, docs/platform-v2/bewijs/ex39-ex42-mso.json (EX42, run 20261127t065228z-52b2d8c8d0)",
   "blokkade": "",
-  "opmerking": "Eén zoekvraag gaf één terugoproep. MSO weigerde de nagestuurde kopie met herkomstkop. De oude run stuurde zelf twee extra vragen zonder kop. EX42 toetst nu per variant één vraag en de daaruit voortgekomen terugoproepen."
+  "opmerking": "Eén zoekvraag gaf één terugoproep. MSO weigerde de nagestuurde kopie met herkomstkop. De oude run stuurde zelf twee extra vragen zonder kop. EX42 toetst nu per variant één vraag en de daaruit voortgekomen terugoproepen.",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
+ },
+ {
+  "id": "EX08",
+  "status": "Geblokkeerd",
+  "validatie": "NIET GEVALIDEERD (hardware)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX08); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX08/proef.json",
+  "blokkade": "NIET GEVALIDEERD (hardware)",
+  "opmerking": "Vraagt de Intel Arc A310 in de NAS; alleen op de NAS uit te voeren (N-P6-09).",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
+ },
+ {
+  "id": "EX10",
+  "status": "Geblokkeerd",
+  "validatie": "NIET GEVALIDEERD (hardware)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX10); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX10/proef.json",
+  "blokkade": "NIET GEVALIDEERD (hardware)",
+  "opmerking": "Vraagt echte tv's, telefoons en tablets in het thuisnetwerk (N-P6-09).",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
+ },
+ {
+  "id": "EX13",
+  "status": "Geblokkeerd",
+  "validatie": "NIET GEVALIDEERD (account)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX13); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX13/proef.json",
+  "blokkade": "NIET GEVALIDEERD (account)",
+  "opmerking": "Vraagt een echt OneDrive-account met testmap (N-P6-02).",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
+ },
+ {
+  "id": "EX23",
+  "status": "Geblokkeerd",
+  "validatie": "NIET GEVALIDEERD (echte NAS)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX23); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX23/proef.json",
+  "blokkade": "NIET GEVALIDEERD (echte NAS)",
+  "opmerking": "Vraagt een externe host buiten het thuisnetwerk en de echte NAS (N-P6-04).",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
+ },
+ {
+  "id": "EX33",
+  "status": "Geblokkeerd",
+  "validatie": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (hardware); Sim-geslaagd",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX33); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX33/proef.json",
+  "blokkade": "NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (hardware)",
+  "opmerking": "Een echt IoT-apparaat in het thuisnetwerk met de echte NetAlertX staat in I12-12-03, I12-12-05 en I12-12-06 (N-P6-07).",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
+ },
+ {
+  "id": "EX35",
+  "status": "Geblokkeerd",
+  "validatie": "NIET GEVALIDEERD (hardware)",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX35); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX35/proef.json",
+  "blokkade": "NIET GEVALIDEERD (hardware)",
+  "opmerking": "Vraagt een echte telefoon met de app en meldingen (N-P6-09).",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
+ },
+ {
+  "id": "EX36",
+  "status": "Bezig",
+  "validatie": "Sim-geslaagd",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX36); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX36/proef.json",
+  "blokkade": "",
+  "opmerking": "",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
+ },
+ {
+  "id": "EX38",
+  "status": "Geblokkeerd",
+  "validatie": "NIET GEVALIDEERD (hardware); Sim-geslaagd",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX38); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX38/proef.json",
+  "blokkade": "NIET GEVALIDEERD (hardware)",
+  "opmerking": "Tuner-fixture in de instellingen, geen echte tuner of opname op de NAS (N-P6-09).",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
+ },
+ {
+  "id": "EX43",
+  "status": "Bezig",
+  "validatie": "Sim-geslaagd",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX43); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX43/proef.json",
+  "blokkade": "",
+  "opmerking": "",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
+ },
+ {
+  "id": "EX44",
+  "status": "Bezig",
+  "validatie": "Sim-geslaagd",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX44); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX44/proef.json",
+  "blokkade": "",
+  "opmerking": "",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
+ },
+ {
+  "id": "EX49",
+  "status": "Bezig",
+  "validatie": "Sim-mislukt",
+  "bewijs": "docs/platform-v2/bewijs/integrale-e2e-2026-12-10.json (EX49); run-map e2e/integral/evidence/20261210t143511z-a826c0dd56/EX49/proef.json",
+  "blokkade": "",
+  "opmerking": "Twee ketenbevindingen tussen zoeken-en-persoonlijke-ai en de Hub (ai-server-manager): (1) zoeken geeft bij ontbrekende toestemming code forbidden met details.reason toestemming_ontbreekt, de Hub kijkt alleen naar code en toont de rolmelding; (2) zoeken stuurt het gebruikers-JWT van de Hub (audience zoeken) terug naar de Hub, die alleen een sessie of dienst-token aanvaardt, dus de noodstopstand is niet te lezen en een zeker commando wordt geen voorstel (veilig: er is niets uitgevoerd). Het onzekere transcript gaf wel de bevestigingsvraag en geen actie.",
+  "repo": "jelly-leon-platform",
+  "bijgewerkt": "2026-12-10"
  }
 ]
