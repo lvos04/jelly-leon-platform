@@ -1832,31 +1832,31 @@
  {
   "id": "EX15",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27",
+  "bijgewerkt": "2026-12-10",
   "bewijs": "e2e/integral/scenarios/EX15_schema_terugzetten.py, docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX15), tests/e2e/test_upgrade_paths.py, tests/repo/test_migratiebackup.py",
   "status": "Bezig",
-  "validatie": "Sim-geslaagd",
-  "blokkade": "",
+  "validatie": "Sim-geslaagd; NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (account)",
+  "blokkade": "NIET GEVALIDEERD (echte NAS): upgrade naar proefschema 0004 en terugzetten met de vastgelegde dump alleen tegen de TrueNAS-simulator; de proef met de geïnstalleerde app op de NAS hoort bij N-P6-03. NIET GEVALIDEERD (account): alleen lokale testgegevens en proefgebruikers, geen echt account.",
   "opmerking": "De oude release weigerde proefschema 0004. Na herstel van de bij de upgrade vastgelegde dump startte zij op 0003 met de oorspronkelijke proefrij. De gemigreerde database bleef apart bewaard. Beide kijkers en de lopende MediaGuard-taak zijn ook tussen het laden en het activeren gecontroleerd."
  },
  {
   "id": "EX47",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27",
+  "bijgewerkt": "2026-12-10",
   "bewijs": "e2e/integral/scenarios/EX47_manifest_geweigerd.py, docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX47)",
   "status": "Bezig",
-  "validatie": "Sim-geslaagd",
-  "blokkade": "",
+  "validatie": "Sim-geslaagd; NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (account)",
+  "blokkade": "NIET GEVALIDEERD (echte NAS): de weigering van privileged en het hostpad alleen getoetst met de gekoppelde appstore en de TrueNAS-simulator; een echte installatie via de executor op de NAS hoort bij N-P6-03. NIET GEVALIDEERD (account): geen echte appstore-bron met de gegevens van de eigenaar gebruikt.",
   "opmerking": "De gekoppelde appstore blokkeerde zowel privileged als het hostpad, gaf geen installatieopdracht vrij en accepteerde het geldige manifest. Het simulatorlog bevatte geen app.create."
  },
  {
   "id": "EX48",
   "repo": "jelly-leon-platform",
-  "bijgewerkt": "2026-11-27",
+  "bijgewerkt": "2026-12-10",
   "bewijs": "e2e/integral/scenarios/EX48_upstream_onverenigbaar.py, docs/platform-v2/bewijs/ex11-ex12-ex14-ex15-ex47-ex48-ex50-opslag.json (EX48)",
   "status": "Bezig",
-  "validatie": "Sim-geslaagd",
-  "blokkade": "",
+  "validatie": "Sim-geslaagd; NIET GEVALIDEERD (echte NAS); NIET GEVALIDEERD (account)",
+  "blokkade": "NIET GEVALIDEERD (echte NAS): geen uitrol naar de NAS. NIET GEVALIDEERD (account): de mergestap draaide tegen een lokaal nagebootste upstream-bron; echte synchronisatie van de fork met upstream vraagt een account (besluit Z-01, taak T-03).",
   "opmerking": "De Forgejo-mergestap gaf exitcode 2 voor de onverenigbare tag. De branch en refs bleven intact. De bundel- en overdrachtsstap vonden niets om over te dragen. De compatibele tag leverde wel een reviewbundel op. Geen uitrol naar de simulator."
  },
  {
