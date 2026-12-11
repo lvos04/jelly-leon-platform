@@ -230,6 +230,8 @@ def prepare_dirs() -> None:
             path = DATA / name
             if path.is_symlink():
                 fail(f"{path} is een symlink; verwijder de symlink en maak er een gewone map van.")
+            if not path.is_dir():
+                continue  # nog niet aangemaakt (verse installatie) of een bestand: de mkdir hieronder handelt dat af
             # fwalk volgt geen symlinks (ook niet een die tussentijds een map vervangt) en werkt via descriptors.
             for _, dirnames, filenames, fd in os.fwalk(path):
                 try:
@@ -279,10 +281,17 @@ def prepare_dirs() -> None:
             fail(f"{private} is niet van gebruiker {UID}; start de app zonder 'Custom User' of maak {UID} eigenaar.")
         finally:
             os.close(fd)
-    SOCKET_DIR.mkdir(parents=True, exist_ok=True)
-    os.chmod(SOCKET_DIR, 0o700)
-    if root:
-        os.chown(SOCKET_DIR, UID, GID)
+    try:
+        SOCKET_DIR.mkdir(parents=True, exist_ok=True)
+        fd = os.open(SOCKET_DIR, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    except OSError as exc:  # o.a. een symlink of bestand in /tmp: nooit volgen
+        fail(f"{SOCKET_DIR} is geen gewone map ({exc.strerror}); verwijder de symlink of het bestand met die naam.")
+    try:
+        os.fchmod(fd, 0o700)
+        if root:
+            os.fchown(fd, UID, GID)
+    finally:
+        os.close(fd)
     probe = subprocess.run(
         [sys.executable, "-c", f"p='{DATA}/.schrijftest';open(p,'w').close();import os;os.remove(p)"],
         preexec_fn=demote,

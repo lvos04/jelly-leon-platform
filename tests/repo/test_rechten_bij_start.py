@@ -222,14 +222,39 @@ def test_eigen_map_zonder_toegang_meldt_de_rechten(dataset, monkeypatch, capsys)
     assert "geen toegangsrechten op" in uit and "verwijder de symlink" not in uit
 
 
-def test_bestand_als_eigen_map_meldt_verwijderen(dataset, monkeypatch, capsys):
+def test_verse_installatie_op_lege_appdata(dataset):
     data, *_ = dataset
-    (data / "backups").rmdir()
-    (data / "backups").write_bytes(b"")
+    for naam in ("postgres", "secrets", "backups"):
+        (data / naam).rmdir()
+
+    supervisor.prepare_dirs()
+
+    assert all(modus(data / m) == 0o700 for m in ("postgres", "secrets", "backups"))
+
+
+@pytest.mark.parametrize("naam", ["postgres", "secrets", "backups"])
+def test_bestand_als_eigen_map_meldt_verwijderen(dataset, monkeypatch, capsys, naam):
+    data, *_ = dataset
+    (data / naam).rmdir()
+    (data / naam).write_bytes(b"")
     monkeypatch.setenv("LIFECYCLE_FAIL_PAUSE_SECONDS", "0")
     with pytest.raises(SystemExit):
         supervisor.prepare_dirs()
     assert "geen gewone map; verwijder de symlink of het bestand" in capsys.readouterr().out
+
+
+def test_symlink_als_socketmap_stopt_zonder_het_doel_aan_te_raken(tmp_path, dataset, monkeypatch, capsys):
+    _data, _acls, _gezet, eigenaar, _ = dataset
+    elders = elders_met_inhoud(tmp_path)
+    socket = tmp_path / "pg-socket"
+    socket.symlink_to(elders)
+    monkeypatch.setattr(supervisor, "SOCKET_DIR", socket)
+    monkeypatch.setenv("LIFECYCLE_FAIL_PAUSE_SECONDS", "0")
+    with pytest.raises(SystemExit):
+        supervisor.prepare_dirs()
+    assert f"{socket} is geen gewone map" in capsys.readouterr().out
+    assert socket.is_symlink() and modus(elders) == 0o755
+    assert not [regel for regel in eigenaar if str(elders) in regel or str(socket) in regel]
 
 
 TRIVIAAL_KOP = struct.pack(">II", 0x30000, 3) + TRIVIAAL_BESTAND[8:]  # ZFS-kopvlaggen (o.a. ACL_PROTECTED)
