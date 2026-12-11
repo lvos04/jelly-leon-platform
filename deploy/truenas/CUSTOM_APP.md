@@ -7,7 +7,7 @@
 | Wat | Waarde |
 |---|---|
 | Image | `ghcr.io/lvos04/jelly-leon-platform` (publiek pakket, geen registry-login nodig; zie "Image ophalen") |
-| Tag | `0.2.0@sha256:1408b3beb8e0e715eeeb05112ae0e023df9888a914a905992a16e65597b4311d` |
+| Tag | `0.2.1@sha256:cccf35b749c099d708af138e5d790c26852a90520922ca7585eae8047e5a852c` |
 | Poort | container `30440` → host `30440` (voorstel; wijzigbaar als die hostpoort bezet is) |
 | Opslag | één map → `/appdata` |
 | Geheimen / wachtwoorden | **geen**: de app maakt ze zelf bij de eerste start in `/appdata/secrets` |
@@ -22,8 +22,8 @@
 
 ## 0. Image ophalen (publiek; registry-login alleen als terugvaloptie)
 
-- **Publiek pakket (route A).** Ga direct door naar stap 1. Op 10 december 2026 gaf GHCR zonder aanmelding voor
-  tag `0.2.0` dezelfde manifestdigest als de [releasebijlage](../../release/digests.json).
+- **Publiek pakket (route A).** Ga direct door naar stap 1. Op 11 december 2026 gaf GHCR zonder aanmelding voor
+  tag `0.2.1` dezelfde manifestdigest als de [releasebijlage](../../release/digests.json).
   Installatie op TrueNAS is **NIET GEVALIDEERD (echte NAS)**.
 - **Terugvaloptie (route B):** *Apps → Configuration → Sign-in to a Docker registry* → *Other Registry*, URI
   `https://ghcr.io`, een GitHub-token met **alleen** `read:packages`. Dat token is een geheim van jou in TrueNAS —
@@ -46,7 +46,7 @@ Kies één van beide (de Hub-wizard stelt dit voor via de datasetkiezer; nooit e
 |---|---|---|
 | — | Application Name | `jelly-leon-platform` |
 | Image Configuration | Repository | `ghcr.io/lvos04/jelly-leon-platform` |
-| | Tag | Overschrijf `latest` met de volledige tag uit de tabel bovenaan. Weigert het formulier het `@`-teken, vul dan `0.2.0` in. De Hub leest de digest na installatie terug (`app.image.query`) en stopt bij een afwijking. **Of het formulier `@` accepteert en of TrueNAS daarmee updates detecteert: NIET GEVALIDEERD (echte NAS).** |
+| | Tag | Overschrijf `latest` met de volledige tag uit de tabel bovenaan. Weigert het formulier het `@`-teken, vul dan `0.2.1` in. De Hub leest de digest na installatie terug (`app.image.query`) en stopt bij een afwijking. **Of het formulier `@` accepteert en of TrueNAS daarmee updates detecteert: NIET GEVALIDEERD (echte NAS).** |
 | | Pull Policy | *Pull the image if it is not already present on the host* (`missing`) |
 | Container Configuration | Hostname, Entrypoint, Command | leeg laten |
 | | Timezone | jouw tijdzone (de app rekent intern in UTC) |

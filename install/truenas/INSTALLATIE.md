@@ -41,14 +41,14 @@ terminal, geen SSH en geen *Install via YAML* nodig.
 ## Stap 1 — Images ophalen (GHCR)
 
 Op 27 november 2026 zijn de onderstaande manifestdigests anoniem gecontroleerd bij GHCR; de rijen met versie
-`0.2.0` op 10 december 2026. Gebruik de eerste twee rijen voor het Hub- en executorformulier. De overige vier
-horen bij de installatieplannen in stap 6.
+`0.2.0` op 10 december 2026 en de rij met versie `0.2.1` op 11 december 2026. Gebruik de eerste twee rijen voor
+het Hub- en executorformulier. De overige vier horen bij de installatieplannen in stap 6.
 
 | Repository | Tag voor het formulier |
 |---|---|
 | `ghcr.io/lvos04/ai-server-manager` | `0.2.0@sha256:b5db88d94bcdce68f42bc775b7980c1b186d6f7bd6f221db0521415500e369c3` |
 | `ghcr.io/lvos04/ai-server-manager-executor` | `0.2.0@sha256:439d3bbdc7cc70e05881ab60d367db8ff09805bc6d9941536ed630da4c428cfc` |
-| `ghcr.io/lvos04/jelly-leon-platform` | `0.2.0@sha256:1408b3beb8e0e715eeeb05112ae0e023df9888a914a905992a16e65597b4311d` |
+| `ghcr.io/lvos04/jelly-leon-platform` | `0.2.1@sha256:cccf35b749c099d708af138e5d790c26852a90520922ca7585eae8047e5a852c` |
 | `ghcr.io/lvos04/home-control-hub` | `0.1.1@sha256:52dc80ad3b038a8a34b12096bd18791a4f299339629c955ae81c3d8776c40929` |
 | `ghcr.io/lvos04/appstore-en-fork` | `0.1.1@sha256:79e642d2b2a0736282f7c8022ee1b6f178783a19f6fcaa5baa5a23be9e6789b3` |
 | `ghcr.io/lvos04/zoeken-en-persoonlijke-ai` | `0.2.0@sha256:a70734c25f2a1198e7aca117c030ebf84c92f2d0569aae5502e694c1583d4ab4` |

@@ -17,8 +17,7 @@
   eigendomswissel als root: een symlink als eigen map stopt de start vóórdat er iets van eigenaar wisselt. Een
   hardlink in `secrets` of `backups` blijft ongemoeid (met waarschuwing). Sim-getest (ACL nagebootst); NIET
   GEVALIDEERD (echte NAS).
-- Versie 0.2.1; het manifest heeft `digest: null` met de geaccepteerde bevinding `digest_pending_release` tot de
-  release gebouwd is; `release/digests.json` blijft op 0.2.0.
+- Versie 0.2.1; het manifest en `release/digests.json` noemen digest `sha256:cccf35b749c099d708af138e5d790c26852a90520922ca7585eae8047e5a852c` uit de releasebijlage.
 
 ## [0.2.0] - 2026-12-10
 
