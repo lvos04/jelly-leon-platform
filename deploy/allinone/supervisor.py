@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import contextlib
 import ctypes
+import errno
 import grp
 import json
 import os
@@ -44,6 +45,7 @@ import time
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import NoReturn
 
 UID = int(os.environ.get("LIFECYCLE_UID", "568"))
 GID = int(os.environ.get("LIFECYCLE_GID", "568"))
@@ -69,7 +71,7 @@ def log(msg: str) -> None:
     print(f"[jelly-leon-platform] {msg}", flush=True)
 
 
-def fail(msg: str, code: int = 78) -> None:
+def fail(msg: str, code: int = 78) -> NoReturn:
     log("FOUT: " + msg)
     time.sleep(int(os.environ.get("LIFECYCLE_FAIL_PAUSE_SECONDS", "30")))  # zichtbaar houden in de TrueNAS-log
     sys.exit(code)
@@ -191,11 +193,15 @@ def maak_prive(fd: int, mode: int) -> None:
 
 
 def prive_inhoud(map_fd: int) -> None:
-    """Gewone bestanden direct in de map naar 0600; symlinks en andere typen blijven onaangeroerd."""
+    """Gewone bestanden direct in de map naar 0600; symlinks, hardlinks en andere typen blijven onaangeroerd."""
     for naam in os.listdir(map_fd):
         try:
             st = os.stat(naam, dir_fd=map_fd, follow_symlinks=False)
             if not stat.S_ISREG(st.st_mode):
+                continue
+            if st.st_nlink != 1:
+                # Een hardlink deelt eigenaar en rechten met een bestand elders; dat passen we niet aan.
+                log(f"waarschuwing: {naam} is een hardlink en blijft ongemoeid; verwijder de extra link")
                 continue
             fd = os.open(naam, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_NOCTTY, dir_fd=map_fd)
         except OSError:
@@ -222,13 +228,21 @@ def prepare_dirs() -> None:
             os.chown(DATA, UID, GID)
         for name in MANAGED:
             path = DATA / name
-            if not path.exists():
-                continue
-            for dirpath, dirnames, filenames in os.walk(path):
-                for entry in [dirpath, *[os.path.join(dirpath, n) for n in dirnames + filenames]]:
+            if path.is_symlink():
+                fail(f"{path} is een symlink; verwijder de symlink en maak er een gewone map van.")
+            # fwalk volgt geen symlinks (ook niet een die tussentijds een map vervangt) en werkt via descriptors.
+            for _, dirnames, filenames, fd in os.fwalk(path):
+                try:
+                    if os.fstat(fd).st_uid != UID:
+                        os.fchown(fd, UID, GID)
+                except OSError:
+                    pass
+                for n in dirnames + filenames:
                     try:
-                        if os.lstat(entry).st_uid != UID:
-                            os.lchown(entry, UID, GID)
+                        st = os.stat(n, dir_fd=fd, follow_symlinks=False)
+                        # Submappen komen zelf aan de beurt; een hardlink deelt zijn eigenaar met een bestand elders.
+                        if not stat.S_ISDIR(st.st_mode) and st.st_nlink == 1 and st.st_uid != UID:
+                            os.chown(n, UID, GID, dir_fd=fd, follow_symlinks=False)
                     except OSError:
                         pass
     for sub in (PGDATA, DATA / "secrets", BACKUPS):
@@ -236,6 +250,8 @@ def prepare_dirs() -> None:
             sub.mkdir(parents=True, exist_ok=True)
             if root:
                 os.lchown(sub, UID, GID)
+        except FileExistsError:  # een bestand of losse symlink met die naam
+            fail(f"{sub} is geen gewone map; verwijder de symlink of het bestand met die naam.")
         except PermissionError:
             fail(
                 f"geen schrijfrechten op {sub}. Zet 'Custom User' uit (de app regelt de rechten zelf) of geef "
@@ -246,8 +262,15 @@ def prepare_dirs() -> None:
     for private in (PGDATA, DATA / "secrets", BACKUPS):
         try:
             fd = os.open(private, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
-        except OSError:
-            fail(f"{private} is geen gewone map; verwijder de symlink of het bestand met die naam.")
+        except OSError as exc:
+            if exc.errno in (errno.ELOOP, errno.ENOTDIR):
+                fail(f"{private} is geen gewone map; verwijder de symlink of het bestand met die naam.")
+            if exc.errno in (errno.EACCES, errno.EPERM):
+                fail(
+                    f"geen toegangsrechten op {private}. Zet 'Custom User' uit (de app regelt de rechten zelf) of "
+                    f"maak gebruiker {UID} (apps) eigenaar."
+                )
+            fail(f"{private} is niet te openen ({exc.strerror}).")
         try:
             maak_prive(fd, 0o700)
             if private != PGDATA:

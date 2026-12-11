@@ -73,10 +73,11 @@ def test_triviale_zfs_acl_wordt_geaccepteerd(tmp_path: Path, triviale_acl: None)
     assert eigen_geheim(pad, pad.lstat())
 
 
-@pytest.mark.parametrize("recht", [0x01, 0x02, 0x04, 0x20, 0x10, 0x100, 0x40000])
+@pytest.mark.parametrize("recht", [0x01, 0x02, 0x04, 0x20, 0x10, 0x40, 0x100, 0x10000, 0x40000, 0x80000])
 @pytest.mark.parametrize("partij", ["groep", "iedereen"])
 def test_inhoud_of_schrijfrecht_voor_anderen_blijft_geweigerd(partij: str, recht: int) -> None:
-    """READ_DATA, WRITE_DATA, APPEND_DATA, EXECUTE, WRITE_NAMED_ATTRS, WRITE_ATTRIBUTES en WRITE_ACL."""
+    """READ_DATA, WRITE_DATA, APPEND_DATA, EXECUTE, WRITE_NAMED_ATTRS, DELETE_CHILD, WRITE_ATTRIBUTES, DELETE,
+    WRITE_ACL en WRITE_OWNER."""
     from lifecycle.geheimbestand import _prive_acl
 
     masker = {"groep": TRIVIAAL | recht} if partij == "groep" else {"iedereen": TRIVIAAL | recht}

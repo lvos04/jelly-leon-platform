@@ -241,10 +241,9 @@ def test_unreadable_new_file_is_never_written_and_the_old_state_stays(tmp_path: 
 
 def test_koppeling_uit_0_1_1_blijft_na_update_op_triviale_acl(tmp_path: Path, triviale_acl: None) -> None:
     """Update 0.1.1 → 0.2.x op een TrueNAS-dataset: het bestaande ``hub-link.json`` (zelfde pad en formaat als 0.1.1
-    schreef) met de triviale ZFS-ACL (group@/everyone@ 0x00120088) blijft gekoppeld, zonder opnieuw te koppelen."""
-    doc = empty_doc()
-    linked_doc(doc)
-    oud = (json.dumps(doc, ensure_ascii=False, sort_keys=True, indent=1) + "\n").encode("utf-8")
+    schreef) met de triviale ZFS-ACL (group@/everyone@ 0x00120088) blijft gekoppeld, zonder opnieuw te koppelen.
+    De fixture is letterlijk door de code van v0.1.1 geschreven; een wijziging in de huidige helpers telt niet mee."""
+    oud = (Path(__file__).parent / "fixtures" / "hub-link-0.1.1.json").read_bytes()
     pad = tmp_path / "hub-link.json"
     pad.touch(mode=0o600)
     pad.write_bytes(oud)

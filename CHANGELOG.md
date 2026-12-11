@@ -13,8 +13,10 @@
   een overgeërfde ACL met `group@`/gebruiker 568 Modify). Bij een start als root zet de procesbewaker nu de eigen
   mappen (`postgres`, `secrets`, `backups`) op 0700 en de bestanden in `secrets` en `backups` op 0600, eigenaar
   568:568, en vervangt hij een overgeërfde of te ruime ZFS-ACL door de triviale ACL. De inhoud blijft onaangeroerd:
-  een bestaande koppeling blijft staan zonder opnieuw te koppelen. Symlinks worden niet gevolgd; een symlink als
-  eigen map stopt de start. Sim-getest (ACL nagebootst); NIET GEVALIDEERD (echte NAS).
+  een bestaande koppeling blijft staan zonder opnieuw te koppelen. Symlinks worden niet gevolgd, ook niet bij de
+  eigendomswissel als root: een symlink als eigen map stopt de start vóórdat er iets van eigenaar wisselt. Een
+  hardlink in `secrets` of `backups` blijft ongemoeid (met waarschuwing). Sim-getest (ACL nagebootst); NIET
+  GEVALIDEERD (echte NAS).
 - Versie 0.2.1; het manifest heeft `digest: null` met de geaccepteerde bevinding `digest_pending_release` tot de
   release gebouwd is; `release/digests.json` blijft op 0.2.0.
 
