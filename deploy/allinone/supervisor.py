@@ -6,7 +6,9 @@ installeerbaar als **standaard TrueNAS Custom App** zonder YAML (zie ``deploy/tr
 
 Regels (naar het voorbeeld van MSO ``deploy/allinone``):
 - Start de container als root, dan wordt alléén eigenaarschap van de eigen submappen van ``/appdata`` naar 568:568
-  gezet; daarna (contract 1.3 §2.2, R11, K3) eerst de **bounding set leeg** (``PR_CAPBSET_DROP`` voor elke
+  gezet. De eigen mappen worden 0700 en hun bestanden in ``secrets`` en ``backups`` 0600, zonder overgeërfde
+  NFSv4-ACL (TrueNAS-preset Apps); de inhoud, zoals een bestaand ``hub-link.json``, blijft onaangeroerd en symlinks
+  worden niet gevolgd. Daarna (contract 1.3 §2.2, R11, K3) eerst de **bounding set leeg** (``PR_CAPBSET_DROP`` voor elke
   capability tot ``cap_last_cap``; mislukt één, dan stopt de start met een Nederlandse melding), dan volledig naar
   568:568 en ``no_new_privs`` vóór de eerste ``execve``. Zo draait **elk** proces — ook deze bewaker als PID 1 — als
   568 zonder capabilities (``CapEff``/``CapPrm``/``CapAmb`` 0, bij een root-start ook ``CapBnd`` 0), ook als het
@@ -14,7 +16,8 @@ Regels (naar het voorbeeld van MSO ``deploy/allinone``):
   en stopt met een Nederlandse melding als het niet klopt.
 - Als PID 1 ruimt de bewaker verweesde processen (zombies) op en vangt SIGTERM/SIGINT vanaf de eerste regel af
   (PID 1 heeft geen standaard signaalafhandeling); er draait dus geen ``dumb-init`` als root meer.
-- Start hij als 568 (TrueNAS "Custom User"), dan wordt niets aangepast en alleen de schrijfbaarheid gecontroleerd.
+- Start hij als 568 (TrueNAS "Custom User"), dan blijft het eigenaarschap ongemoeid; rechten en ACL van de eigen mappen
+  worden zoals hierboven rechtgezet voor zover de eigenaar dat mag, en de schrijfbaarheid wordt gecontroleerd.
 - Duidelijke Nederlandse fout en pauze (geen snelle crashlus) als ``/appdata`` ontbreekt of niet schrijfbaar is.
 - Openstaande migraties: eerst een volledig leesbare ``pg_dump`` van de bestaande database (nieuwste 3 blijven),
   dan migreren in één transactie. Bij een fout blijft de vorige revisie actief en stopt de start.
@@ -32,6 +35,8 @@ import pwd
 import re
 import shutil
 import signal
+import stat
+import struct
 import subprocess
 import sys
 import threading
@@ -55,6 +60,9 @@ PR_CAPBSET_DROP = 24
 NUL = "0000000000000000"
 STOP = threading.Event()
 STARTED_AS_ROOT = os.getuid() == 0 or os.geteuid() == 0
+ZFS_ACL = "system.nfs4_acl_xdr"
+# READ_NAMED_ATTRS, READ_ATTRIBUTES, READ_ACL, SYNCHRONIZE: wat ZFS group@ en everyone@ in elke triviale ACL geeft.
+ACL_METADATA = 0x00120088
 
 
 def log(msg: str) -> None:
@@ -141,6 +149,66 @@ def reap_orphans(known: set[int]) -> None:
             return
 
 
+def acl_te_ruim(data: bytes) -> bool:
+    """Waar: meer dan de triviale ZFS-ACL (benoemde partijen, overerving, of group@/everyone@ meer dan metadata)."""
+    try:
+        aantal = struct.unpack_from(">II", data)[1]
+        regels = list(struct.iter_unpack(">5I", data[8:]))
+    except struct.error:
+        return True
+    return not aantal or len(regels) != aantal or any(
+        soort not in (0, 1) or speciaal != 1 or wie not in (1, 2, 3) or vlag & ~0xC0
+        or (soort == 0 and wie != 1 and masker & ~ACL_METADATA)
+        for soort, vlag, speciaal, masker, wie in regels
+    )
+
+
+def triviale_acl(mode: int) -> bytes:
+    """De ACL die ZFS na Strip ACL voor 0700 (map) of 0600 (bestand) zet; daarna werkt chmod ook onder restricted."""
+    eigenaar = 0x001E01FF if mode == 0o700 else 0x001E019F
+    regels = ((eigenaar, 0, 1), (ACL_METADATA, 0x40, 2), (ACL_METADATA, 0, 3))
+    return struct.pack(">II", 0, len(regels)) + b"".join(
+        struct.pack(">5I", 0, vlag, 1, masker, wie) for masker, vlag, wie in regels
+    )
+
+
+def maak_prive(fd: int, mode: int) -> None:
+    """Op de geopende map of het bestand: 568:568 (als root), triviale ACL en ``mode``. Inhoud blijft gelijk."""
+    st = os.fstat(fd)
+    if os.getuid() == 0 and (st.st_uid, st.st_gid) != (UID, GID):
+        os.fchown(fd, UID, GID)
+    try:
+        acl: bytes | None = os.getxattr(fd, ZFS_ACL)
+    except OSError:
+        acl = None  # geen ZFS-ACL; de dienst controleert de rechten zelf nogmaals bij het lezen
+    if acl is not None and acl_te_ruim(acl):
+        try:
+            os.setxattr(fd, ZFS_ACL, triviale_acl(mode))
+        except OSError as exc:
+            log(f"waarschuwing: overgeërfde NFSv4-ACL niet te vervangen ({exc.strerror}); Strip ACL op de dataset")
+    if stat.S_IMODE(os.fstat(fd).st_mode) != mode:
+        os.fchmod(fd, mode)
+
+
+def prive_inhoud(map_fd: int) -> None:
+    """Gewone bestanden direct in de map naar 0600; symlinks en andere typen blijven onaangeroerd."""
+    for naam in os.listdir(map_fd):
+        try:
+            st = os.stat(naam, dir_fd=map_fd, follow_symlinks=False)
+            if not stat.S_ISREG(st.st_mode):
+                continue
+            fd = os.open(naam, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_NOCTTY, dir_fd=map_fd)
+        except OSError:
+            continue  # intussen verdwenen of vervangen door een symlink
+        try:
+            if os.path.samestat(st, os.fstat(fd)):
+                maak_prive(fd, 0o600)
+        except OSError as exc:
+            log(f"waarschuwing: rechten van {naam} niet recht te zetten ({exc.strerror})")
+        finally:
+            os.close(fd)
+
+
 def prepare_dirs() -> None:
     if not DATA.is_absolute():
         fail(f"LIFECYCLE_DATA_DIR moet een absoluut pad zijn (gekregen: {str(DATA)!r}); laat dit veld leeg.")
@@ -167,21 +235,27 @@ def prepare_dirs() -> None:
         try:
             sub.mkdir(parents=True, exist_ok=True)
             if root:
-                os.chown(sub, UID, GID)
+                os.lchown(sub, UID, GID)
         except PermissionError:
             fail(
                 f"geen schrijfrechten op {sub}. Zet 'Custom User' uit (de app regelt de rechten zelf) of geef "
                 f"gebruiker {UID} (apps) schrijfrechten op de dataset."
             )
     # database, geheimen en back-ups (de dumps bevatten de hele database) alleen voor 568
+    # Dumps van oudere versies (toen 0644) en geheimen met overgeërfde ACL worden ook dichtgezet.
     for private in (PGDATA, DATA / "secrets", BACKUPS):
         try:
-            os.chmod(private, 0o700)
+            fd = os.open(private, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        except OSError:
+            fail(f"{private} is geen gewone map; verwijder de symlink of het bestand met die naam.")
+        try:
+            maak_prive(fd, 0o700)
+            if private != PGDATA:
+                prive_inhoud(fd)
         except PermissionError:
             fail(f"{private} is niet van gebruiker {UID}; start de app zonder 'Custom User' of maak {UID} eigenaar.")
-    for dump in BACKUPS.glob("*.dump"):  # dumps van oudere versies (toen 0644) dichtzetten
-        with contextlib.suppress(OSError):
-            os.chmod(dump, 0o600)
+        finally:
+            os.close(fd)
     SOCKET_DIR.mkdir(parents=True, exist_ok=True)
     os.chmod(SOCKET_DIR, 0o700)
     if root:

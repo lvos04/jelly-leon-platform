@@ -19,8 +19,9 @@ _NFS_ACE = struct.Struct(">IIII")
 _SPECIAL_WHO = 1
 _OWNER = 1
 _IDENTIFIER_GROUP = 0x40
-# READ_ATTRIBUTES, READ_ACL en SYNCHRONIZE geven alleen inzage in metadata.
-_METADATA = 0x80 | 0x20000 | 0x100000
+# READ_NAMED_ATTRS, READ_ATTRIBUTES, READ_ACL en SYNCHRONIZE geven alleen inzage in metadata. ZFS geeft group@ en
+# everyone@ dit in elke triviale ACL (acl_trivial_access_masks), ook bij 0600/0700 en na Strip ACL.
+_METADATA = 0x00120088
 
 
 def _xattr(bestand: int | Path, naam: str) -> bytes | None:

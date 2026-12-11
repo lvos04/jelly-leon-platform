@@ -218,3 +218,24 @@ def acl_dataset(monkeypatch: pytest.MonkeyPatch) -> Any:
         monkeypatch.setattr(os, "getxattr", getxattr)
 
     return zet
+
+
+@pytest.fixture
+def triviale_acl(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Elke map en elk bestand draagt de triviale ZFS-ACL van 0700/0600, zoals op een TrueNAS-dataset met preset Apps
+    na Strip ACL: group@ en everyone@ krijgen alleen READ_NAMED_ATTRS, READ_ATTRIBUTES, READ_ACL en SYNCHRONIZE."""
+    import stat
+    import struct
+
+    echt = os.getxattr
+
+    def getxattr(doel: Any, naam: str, **kwargs: Any) -> bytes:
+        if naam != "system.nfs4_acl_xdr":
+            return echt(doel, naam, **kwargs)
+        st = os.fstat(doel) if isinstance(doel, int) else os.lstat(doel)
+        eigenaar = 0x001E01FF if stat.S_ISDIR(st.st_mode) else 0x001E019F
+        regels = ((eigenaar, 0, 1), (0x00120088, 0x40, 2), (0x00120088, 0, 3))
+        return struct.pack(">II", 0, 3) + b"".join(struct.pack(">5I", 0, vlag, 1, masker, wie)
+                                                   for masker, vlag, wie in regels)
+
+    monkeypatch.setattr(os, "getxattr", getxattr)

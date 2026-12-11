@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.2.1] - 2026-12-11
+
+- **Geheimbestanden op een dataset met preset Apps (ZFS NFSv4-ACL)**: ZFS geeft `group@` en `everyone@` in elke
+  triviale ACL ook `READ_NAMED_ATTRS` (`0x8`), naast `READ_ATTRIBUTES`, `READ_ACL` en `SYNCHRONIZE` (samen
+  `0x00120088`). Versie 0.2.0 telde `0x8` als echte toegang en weigerde daardoor de sleutelmap, `vault.key`,
+  `identity.ed25519` en een bestaand `hub-link.json` op elke TrueNAS-dataset met die ACL. Nu geldt `0x00120088` als
+  alleen metadata; lezen, schrijven, uitvoeren en ACL-wijzigen voor `group@` en `everyone@` blijven geweigerd.
+- **Hub-koppeling blijft behouden bij een update vanaf 0.1.1**: pad, bestandsformaat (`schema_version` 1.3) en
+  eigenaar van `hub-link.json` zijn sinds 0.1.1 ongewijzigd. 0.1.1 accepteerde elk koppelbestand met een NFSv4-ACL;
+  0.2.0 controleert de ACL zelf en las het bestaande bestand daardoor als onleesbaar (triviale ACL, zie hierboven, of
+  een overgeërfde ACL met `group@`/gebruiker 568 Modify). Bij een start als root zet de procesbewaker nu de eigen
+  mappen (`postgres`, `secrets`, `backups`) op 0700 en de bestanden in `secrets` en `backups` op 0600, eigenaar
+  568:568, en vervangt hij een overgeërfde of te ruime ZFS-ACL door de triviale ACL. De inhoud blijft onaangeroerd:
+  een bestaande koppeling blijft staan zonder opnieuw te koppelen. Symlinks worden niet gevolgd; een symlink als
+  eigen map stopt de start. Sim-getest (ACL nagebootst); NIET GEVALIDEERD (echte NAS).
+- Versie 0.2.1; het manifest heeft `digest: null` met de geaccepteerde bevinding `digest_pending_release` tot de
+  release gebouwd is; `release/digests.json` blijft op 0.2.0.
+
 ## [0.2.0] - 2026-12-10
 
 - **P5: plannen voor verwijderen en verhuizen**: het verwijderplan haalt alleen de app weg en bewaart datasets,
